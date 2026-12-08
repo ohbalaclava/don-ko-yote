@@ -105,11 +105,14 @@ describe('sampleKey', () => {
       expect(sampleKey({ name: 'TEN', hand: 'R', skin: 'back' }, 'Katsugi')).toBe('Katsugi-back');
     });
 
-    it('maps the buzz/press zu to its own recording for both hands and skins', () => {
-      expect(sampleKey({ name: 'zu', hand: 'R' }, 'Katsugi')).toBe('Katsugi-zu');
-      expect(sampleKey({ name: 'zu', hand: 'L' }, 'Katsugi')).toBe('Katsugi-zu');
-      expect(sampleKey({ name: "zu'", hand: 'R' }, 'Katsugi')).toBe('Katsugi-zu');
-      expect(sampleKey({ name: 'zu', hand: 'R', skin: 'back' }, 'Katsugi')).toBe('Katsugi-zu');
+    it("maps the buzz/press zu to the skin's own buzz recording, either hand", () => {
+      expect(sampleKey({ name: 'zu', hand: 'R' }, 'Katsugi')).toBe('Katsugi-front-zu');
+      expect(sampleKey({ name: 'zu', hand: 'L' }, 'Katsugi')).toBe('Katsugi-front-zu');
+      expect(sampleKey({ name: "zu'", hand: 'R' }, 'Katsugi')).toBe('Katsugi-front-zu');
+      expect(sampleKey({ name: 'zu', hand: 'R', skin: 'back' }, 'Katsugi')).toBe('Katsugi-back-zu');
+      expect(sampleKey({ name: "zu'", hand: 'L', skin: 'back' }, 'Katsugi')).toBe(
+        'Katsugi-back-zu'
+      );
     });
   });
 

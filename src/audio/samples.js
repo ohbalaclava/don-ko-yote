@@ -52,7 +52,8 @@ const SAMPLE_SETS = {
   Katsugi: {
     'Katsugi-front': url('Katsugi-front.m4a'),
     'Katsugi-back': url('Katsugi-back.m4a'),
-    'Katsugi-zu': url('Katsugi-zu.m4a'),
+    'Katsugi-front-zu': url('Katsugi-front-zu.m4a'),
+    'Katsugi-back-zu': url('Katsugi-back-zu.m4a'),
     ...KAKEGOE_SAMPLES,
   },
   Okedo: {
@@ -76,9 +77,9 @@ const SAMPLE_SETS = {
  * and resolution is per taiko:
  * - Shime: the buzz/press `zu` maps to `Shime-zu`; every other strike syllable maps
  *   to the single `Shime` recording.
- * - Katsugi: the buzz `zu` maps to its own `Katsugi-zu` recording (both hands and
- *   skins); other strikes map to `Katsugi-front`, or `Katsugi-back` when the sound
- *   is marked `skin: 'back'`.
+ * - Katsugi: each skin has its own pair of recordings — a strike maps to
+ *   `Katsugi-front` or `Katsugi-back` (`skin: 'back'`), and the buzz `zu` to
+ *   `Katsugi-front-zu` / `Katsugi-back-zu`.
  * - Nagado / Okedo: family from the first syllable's vowel — `o` (do/don/ko/ron) →
  *   DON, `i` (ki) → the hand-less KI recording, else (ka/ra) → KA; hand picks L/R
  *   (`B`/missing → R). Okedo borrows Nagado's recordings.
@@ -108,8 +109,9 @@ export function sampleKey(sound, taiko) {
     return 'Shime';
   }
   if (taiko === 'Katsugi') {
-    if (syllable === 'zu') return 'Katsugi-zu'; // own recording, both hands and skins
-    return sound.skin === 'back' ? 'Katsugi-back' : 'Katsugi-front';
+    // Each skin has its own strike and buzz recording; hand makes no difference.
+    const skin = sound.skin === 'back' ? 'back' : 'front';
+    return syllable === 'zu' ? `Katsugi-${skin}-zu` : `Katsugi-${skin}`;
   }
   if (taiko === 'Nagado' || taiko === 'Okedo') {
     // Okedo has no recordings of its own and borrows Nagado's drum voice.
