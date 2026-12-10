@@ -132,6 +132,10 @@ A standalone experiment page for a physically-modelled taiko synth to replace th
 
 If an engine wins, the port back is a new `src/audio/synthVoice.js` mapping taiko name to a preset and `sound.name`/`sound.volume` to hit position and velocity, replacing the body of `synthStrike` in `src/audio/engine.js`.
 
+## Asset tooling (`tools/`)
+
+One-off generators for `public/assets/`, run by hand with Node and imported by nothing. `make-buzz-zu.js` synthesises the Katsugi back-skin bounce-roll `zu` from the back-skin strike recording (seeded, so a re-run reproduces it byte for byte); see `tools/README.md`.
+
 ## Testing
 
 Tests live in `tests/` at the project root. Use Vitest (`npm test`), and `fake-indexeddb` for IndexedDB-dependent tests (see `tests/db.test.js`). Import source files with relative paths from `tests/`, e.g. `../src/data/piece.js`. Write tests for non-trivial pure logic in the data layer; UI components generally don't need unit tests — exercise them manually via the dev server.
@@ -145,7 +149,7 @@ Tests live in `tests/` at the project root. Use Vitest (`npm test`), and `fake-i
 
 The app version lives in `src/version.js`. **Update it with every change to the app.** Format is `major.minor`: bump **minor** for normal changes (features, fixes, UI updates); bump **major** (minor back to 0) only for breaking changes — anything that makes existing saved data unreadable or incompatible (IndexedDB schema or exported JSON format).
 
-Current version: `3.37`.
+Current version: `3.38`.
 
 ## Adding a new symbol
 

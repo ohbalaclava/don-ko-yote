@@ -26,7 +26,7 @@ export default [
     },
   },
   {
-    files: ['tests/**/*.{js,jsx}', '**/*.test.{js,jsx}', '*.config.js'],
+    files: ['tests/**/*.{js,jsx}', '**/*.test.{js,jsx}', '*.config.js', 'tools/**/*.js'],
     languageOptions: {
       globals: {
         ...globals.node,
