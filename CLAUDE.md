@@ -149,7 +149,7 @@ Tests live in `tests/` at the project root. Use Vitest (`npm test`), and `fake-i
 
 The app version lives in `src/version.js`. **Update it with every change to the app.** Format is `major.minor`: bump **minor** for normal changes (features, fixes, UI updates); bump **major** (minor back to 0) only for breaking changes — anything that makes existing saved data unreadable or incompatible (IndexedDB schema or exported JSON format).
 
-Current version: `3.38`.
+Current version: `3.39`.
 
 ## Adding a new symbol
 
