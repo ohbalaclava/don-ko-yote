@@ -24,7 +24,7 @@ import { execFileSync } from 'node:child_process';
 
 const SR = 48000;
 
-/** Defaults that produced the shipped Katsugi-back-zu.m4a. Seconds unless noted. */
+/** Tunable defaults. Seconds unless noted; the shipped sample overrides only `roll`. */
 const DEFAULTS = {
   roll: 0.6, // bounces span one beat at 100 bpm
   tail: 0.12, // ring allowed after the last bounce

@@ -28,22 +28,24 @@ Output is levelled by **RMS** (`--rmsDb`), not peak: a sustained buzz with the s
 peak as a single strike reads as much quieter than one. Encoding matches the rest of
 `public/assets/sounds` — mono 48 kHz AAC, 128 kbps. Needs `ffmpeg` on `PATH`.
 
-The shipped sample, as generated:
+The shipped sample, as generated — a 0.4 s roll, one beat at 150 bpm, shorter than the
+0.6 s default:
 
 ```bash
 node tools/make-buzz-zu.js \
   public/assets/sounds/Katsugi-back.m4a \
-  public/assets/sounds/Katsugi-back-zu.m4a
+  public/assets/sounds/Katsugi-back-zu.m4a \
+  --roll=0.4
 ```
 
-Every tunable in `DEFAULTS` takes a `--key=value` override — `--roll=0.5`
-(roll length, 0.6 s is one beat at 100 bpm), `--decayDb=-20`, `--intervalFloor=0.012`,
-`--wav=master.wav` to keep a 24-bit master beside the m4a. Defaults are the values
-that produced the committed file.
+That is 18 strokes over 0.52 s with the tail, peaking at −12.7 dB. Every other tunable
+in `DEFAULTS` keeps its default there, and each takes a `--key=value` override —
+`--roll` (roll length; 0.6 s is one beat at 100 bpm), `--decayDb=-20`,
+`--intervalFloor=0.012`, `--wav=master.wav` to keep a 24-bit master beside the m4a.
 
 The committed `Katsugi-back-zu.m4a` was built from the 24-bit master `Katsugi-back.wav`,
 which is not in the repo (the wav masters are kept outside it). Re-running the command
 above against the tracked `Katsugi-back.m4a` instead gives the same roll from a lossy
 source — identical stroke count, timing and level, with the two renders differing by
-−47.8 dB RMS against a −31.5 dB signal — so the generator stays reproducible from the
+−48.2 dB RMS against a −31.6 dB signal — so the generator stays reproducible from the
 repo alone, and only an exact byte match needs the master.
