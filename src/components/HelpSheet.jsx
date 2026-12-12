@@ -374,7 +374,7 @@ export function HelpSheet() {
                 m(Row, { label: 'Background', desc: 'Upload an image displayed in the score.' }),
               ]),
 
-              m(Section, { title: 'App settings ⚙' }, [
+              m(Section, { title: 'App settings (☰ → App settings)' }, [
                 m(Row, {
                   label: 'Proportional tiles',
                   desc: 'Tile width reflects its beat duration. A score with several parts is always proportional, so the parts keep their columns.',
@@ -409,9 +409,12 @@ export function HelpSheet() {
               m(Section, { title: 'Menu ☰' }, [
                 m(Row, {
                   label: 'New',
-                  desc: 'Start a fresh score: choose a taiko, jiuchi, BPM, and beats per line.',
+                  desc: 'Start a fresh score: choose a taiko and a jiuchi. Tempo carries over from the score you were on — change it with the toolbar BPM stepper.',
                 }),
-                m(Row, { label: 'Save / Load', desc: 'Persist scores to browser storage.' }),
+                m(Row, {
+                  label: 'Load',
+                  desc: 'Open a score from browser storage. Saving is the 💾 button in the header (Ctrl+S); an amber dot on it means unsaved edits.',
+                }),
                 m(Row, {
                   label: 'Export',
                   desc: 'Download the score as a printable A4 PDF or as a portable JSON file.',
@@ -419,6 +422,10 @@ export function HelpSheet() {
                 m(Row, {
                   label: 'Import',
                   desc: 'Load a score or pattern library from a JSON file.',
+                }),
+                m(Row, {
+                  label: 'App settings',
+                  desc: 'Preferences that apply to every score (see above).',
                 }),
                 m(Row, { label: 'Clear', desc: 'Remove all sounds from the current score.' }),
               ]),

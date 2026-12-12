@@ -25,7 +25,9 @@ export function Header() {
 
   return {
     view({
-      attrs: { onOpenSettings, onOpenScoreSettings, onOpenMetronomeSettings, onOpenMenu, onSave },
+      // App settings live in ☰, not here: they are app-level, not part of the
+      // score, and the header is width every score row pays for on a phone.
+      attrs: { onOpenScoreSettings, onOpenMetronomeSettings, onOpenMenu, onSave },
     }) {
       return m(
         'header',
@@ -133,21 +135,6 @@ export function Header() {
                 m('circle', { cx: 12, cy: 16, r: 1 }),
               ]
             )
-          ),
-          m(
-            'button',
-            {
-              class: 'bg-gray-700 hover:bg-gray-600 rounded px-1 py-1 leading-none',
-              onclick: onOpenSettings,
-              title: 'App settings',
-              'aria-label': 'App settings',
-            },
-            m('img', {
-              src: '/assets/image/app-settings.png',
-              alt: '',
-              class: 'w-[1.125rem] h-[1.125rem] block invert',
-              'aria-hidden': 'true',
-            })
           ),
           m(
             'button',

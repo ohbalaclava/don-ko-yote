@@ -7,9 +7,6 @@ import { settings } from '../data/settings.js';
 import { player } from '../audio/player.js';
 
 const SECTION = 'py-4 border-b border-gray-200 dark:border-gray-700';
-const ROW = `flex items-center justify-between ${SECTION}`;
-const NUM_INPUT =
-  'w-16 text-right bg-gray-100 dark:bg-gray-800 dark:text-white rounded px-2 py-1 border border-gray-300 dark:border-gray-600';
 
 /**
  * Classes for a pill in the taiko / jiuchi pickers.
@@ -23,10 +20,13 @@ function pill(selected) {
 export function NewScoreSheet() {
   let taiko;
   let jiuchi;
+  // Carried over from the current score rather than asked for: the score toolbar
+  // has a BPM stepper a tap away, so a tempo field here is a third place to set
+  // one thing (toolbar, Score settings ♩) and a decision before any music exists.
   let bpm;
   let beatsPerLine;
-  // Taiko, jiuchi and tempo are the score; beats per line is only how wide a row
-  // is drawn, and defaults to the last score's value, so it starts folded away.
+  // Taiko and jiuchi are the score; beats per line is only how wide a row is
+  // drawn, and defaults to the last score's value, so it starts folded away.
   let advancedOpen = false;
 
   return {
@@ -118,19 +118,6 @@ export function NewScoreSheet() {
                   )
                 ),
               ]),
-              m('div', { class: ROW }, [
-                m('div', { class: 'font-medium dark:text-white' }, 'BPM'),
-                m('input', {
-                  type: 'number',
-                  min: '0',
-                  max: '300',
-                  class: NUM_INPUT,
-                  value: bpm,
-                  oninput: (e) => {
-                    bpm = Number(e.target.value);
-                  },
-                }),
-              ]),
               m(
                 'button',
                 {
@@ -147,13 +134,14 @@ export function NewScoreSheet() {
                 ]
               ),
               advancedOpen
-                ? m('div', { class: ROW }, [
+                ? m('div', { class: `flex items-center justify-between ${SECTION}` }, [
                     m('div', { class: 'font-medium dark:text-white' }, 'Beats per line'),
                     m('input', {
                       type: 'number',
                       min: '1',
                       max: '32',
-                      class: NUM_INPUT,
+                      class:
+                        'w-16 text-right bg-gray-100 dark:bg-gray-800 dark:text-white rounded px-2 py-1 border border-gray-300 dark:border-gray-600',
                       value: beatsPerLine,
                       oninput: (e) => {
                         beatsPerLine = Number(e.target.value);
