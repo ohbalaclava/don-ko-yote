@@ -222,8 +222,8 @@ export function HelpSheet() {
 
               m(Section, { title: 'Select — tiles' }, [
                 m(Row, {
-                  label: 'Tiles button',
-                  desc: 'Enter tile select mode. Tap tiles to build a contiguous selection.',
+                  label: 'Select button',
+                  desc: 'Enter tile select mode. Tap tiles to build a contiguous selection. ✕ cancels.',
                 }),
                 m(Row, {
                   label: 'Save pattern',
@@ -238,7 +238,7 @@ export function HelpSheet() {
               m(Section, { title: 'Select — lines' }, [
                 m(Row, {
                   label: 'Lines button',
-                  desc: 'Enter line select mode. Tap any row (lines, headings, notes) to select it.',
+                  desc: 'Shown beside ✕ while selecting: switches tile select to line select. Tap any row (lines, headings, notes) to select it; Tiles switches back.',
                 }),
                 m(Row, { label: 'Duplicate', desc: 'Insert copies of the selected rows below.' }),
                 m(Row, {
