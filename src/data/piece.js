@@ -717,7 +717,11 @@ function changedLaneId(oldLines, newLines) {
 
 const _defaultSet = SYMBOL_SETS[0];
 const _defaultTaiko = _defaultSet.taiko[0].name;
-const _defaultJiuchi = _defaultSet.jiuchis[0];
+// Mitsu-uchi is the base rhythm most scores are written over, so it is what a new
+// score opens on; fall back to the set's first if it ever leaves that list.
+const _defaultJiuchi = _defaultSet.jiuchis.includes('Mitsu-uchi')
+  ? 'Mitsu-uchi'
+  : _defaultSet.jiuchis[0];
 const _firstPart = makePart({ taiko: _defaultTaiko });
 const _firstLine = makeSystem([_firstPart.id]);
 

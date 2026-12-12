@@ -117,7 +117,7 @@ export function HelpSheet() {
               m(Section, { title: 'Parts (several drums)' }, [
                 m(Row, {
                   label: 'Add a part',
-                  desc: "Score settings ♩ → Parts, or + part at the foot of the score. Each part is one drum with its own lane in every row, read down the page like a conductor's score.",
+                  desc: "Score settings ♩ → Parts, or + More → + Part at the foot of the score. Each part is one drum with its own lane in every row, read down the page like a conductor's score.",
                 }),
                 m(Row, {
                   label: 'Part badges',
@@ -260,6 +260,10 @@ export function HelpSheet() {
               ]),
 
               m(Section, { title: 'Structure rows' }, [
+                m(Row, {
+                  label: '+ More',
+                  desc: 'The add bar under the selected line shows + Line alone; tap + More for the rarer row types below (and + Part).',
+                }),
                 m(Row, {
                   label: '+ Heading',
                   desc: 'Tap to edit the name. The ▶ button previews all lines between this heading and the next.',
