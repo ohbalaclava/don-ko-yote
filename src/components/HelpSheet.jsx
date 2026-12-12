@@ -117,7 +117,7 @@ export function HelpSheet() {
               m(Section, { title: 'Parts (several drums)' }, [
                 m(Row, {
                   label: 'Add a part',
-                  desc: "Score settings ♩ → Parts, or + part at the foot of the score. Each part is one drum with its own lane in every row, read down the page like a conductor's score.",
+                  desc: "Score settings ♩ → Parts, or + More → + Part at the foot of the score. Each part is one drum with its own lane in every row, read down the page like a conductor's score.",
                 }),
                 m(Row, {
                   label: 'Part badges',
@@ -222,8 +222,8 @@ export function HelpSheet() {
 
               m(Section, { title: 'Select — tiles' }, [
                 m(Row, {
-                  label: 'Tiles button',
-                  desc: 'Enter tile select mode. Tap tiles to build a contiguous selection.',
+                  label: 'Select button',
+                  desc: 'Enter tile select mode. Tap tiles to build a contiguous selection. ✕ cancels.',
                 }),
                 m(Row, {
                   label: 'Save pattern',
@@ -238,7 +238,7 @@ export function HelpSheet() {
               m(Section, { title: 'Select — lines' }, [
                 m(Row, {
                   label: 'Lines button',
-                  desc: 'Enter line select mode. Tap any row (lines, headings, notes) to select it.',
+                  desc: 'Shown beside ✕ while selecting: switches tile select to line select. Tap any row (lines, headings, notes) to select it; Tiles switches back.',
                 }),
                 m(Row, { label: 'Duplicate', desc: 'Insert copies of the selected rows below.' }),
                 m(Row, {
@@ -260,6 +260,10 @@ export function HelpSheet() {
               ]),
 
               m(Section, { title: 'Structure rows' }, [
+                m(Row, {
+                  label: '+ More',
+                  desc: 'The add bar under the selected line shows + Line alone; tap + More for the rarer row types below (and + Part).',
+                }),
                 m(Row, {
                   label: '+ Heading',
                   desc: 'Tap to edit the name. The ▶ button previews all lines between this heading and the next.',
@@ -370,7 +374,7 @@ export function HelpSheet() {
                 m(Row, { label: 'Background', desc: 'Upload an image displayed in the score.' }),
               ]),
 
-              m(Section, { title: 'App settings ⚙' }, [
+              m(Section, { title: 'App settings (☰ → App settings)' }, [
                 m(Row, {
                   label: 'Proportional tiles',
                   desc: 'Tile width reflects its beat duration. A score with several parts is always proportional, so the parts keep their columns.',
@@ -405,9 +409,12 @@ export function HelpSheet() {
               m(Section, { title: 'Menu ☰' }, [
                 m(Row, {
                   label: 'New',
-                  desc: 'Start a fresh score: choose a taiko, jiuchi, BPM, and beats per line.',
+                  desc: 'Start a fresh score: choose a taiko and a jiuchi. Tempo carries over from the score you were on — change it with the toolbar BPM stepper.',
                 }),
-                m(Row, { label: 'Save / Load', desc: 'Persist scores to browser storage.' }),
+                m(Row, {
+                  label: 'Load',
+                  desc: 'Open a score from browser storage. Saving is the 💾 button in the header (Ctrl+S); an amber dot on it means unsaved edits.',
+                }),
                 m(Row, {
                   label: 'Export',
                   desc: 'Download the score as a printable A4 PDF or as a portable JSON file.',
@@ -415,6 +422,10 @@ export function HelpSheet() {
                 m(Row, {
                   label: 'Import',
                   desc: 'Load a score or pattern library from a JSON file.',
+                }),
+                m(Row, {
+                  label: 'App settings',
+                  desc: 'Preferences that apply to every score (see above).',
                 }),
                 m(Row, { label: 'Clear', desc: 'Remove all sounds from the current score.' }),
               ]),

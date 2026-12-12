@@ -22,7 +22,11 @@ function Item() {
 
 export function MenuSheet() {
   return {
-    view({ attrs: { onClose, onNew, onSave, onLoad, onExport, onImport, onClear, onHelp } }) {
+    // No Save item: the header's save button does the same thing, shows an amber
+    // dot while there are unsaved edits, and is one tap rather than two.
+    view({
+      attrs: { onClose, onNew, onLoad, onExport, onImport, onAppSettings, onClear, onHelp },
+    }) {
       function wrap(fn) {
         return () => {
           onClose();
@@ -46,7 +50,6 @@ export function MenuSheet() {
             ]),
             m('div', { class: 'pb-4' }, [
               m(Item, { label: 'New', sublabel: 'Start a fresh score', onclick: wrap(onNew) }),
-              m(Item, { label: 'Save', sublabel: 'Save to browser memory', onclick: wrap(onSave) }),
               m(Item, {
                 label: 'Load',
                 sublabel: 'Load from browser memory',
@@ -67,6 +70,11 @@ export function MenuSheet() {
                   onClose();
                   onImport && onImport();
                 },
+              }),
+              m(Item, {
+                label: 'App settings',
+                sublabel: 'Tiles, font, dark mode, defaults',
+                onclick: wrap(onAppSettings),
               }),
               m(Item, { label: 'Clear', danger: true, onclick: wrap(onClear) }),
               m(Item, { label: 'Help', onclick: wrap(onHelp) }),

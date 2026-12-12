@@ -167,46 +167,52 @@ export function Score() {
           },
           [
             m('div', { class: 'flex flex-wrap items-center gap-2' }, [
+              // Idle, this is one button: Select enters tile select, which is what
+              // a tap on it almost always means (and what a long-press on a tile
+              // already does). The two modes are mutually exclusive in `piece`, so
+              // the other one is one tap away from inside — which keeps a label +
+              // two toggles off the toolbar for the whole time nothing is selected.
               selecting
-                ? m(
+                ? [
+                    m(
+                      'button',
+                      {
+                        class:
+                          'text-sm font-semibold rounded px-2 py-1 border border-gray-400 dark:border-gray-500 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 leading-none',
+                        onclick: () =>
+                          piece.selectMode
+                            ? piece.toggleSelectMode()
+                            : piece.toggleLineSelectMode(),
+                        title: 'Cancel selection',
+                        'aria-label': 'Cancel selection',
+                      },
+                      '✕'
+                    ),
+                    m(
+                      'button',
+                      {
+                        class:
+                          'text-xs font-semibold rounded px-2 py-1 border border-gray-400 dark:border-gray-500 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700',
+                        // Labelled with the mode it switches to, not the one in force.
+                        onclick: () =>
+                          piece.selectMode
+                            ? piece.toggleLineSelectMode()
+                            : piece.toggleSelectMode(),
+                        title: piece.selectMode ? 'Select whole lines' : 'Select tiles',
+                      },
+                      piece.selectMode ? 'Lines' : 'Tiles'
+                    ),
+                  ]
+                : m(
                     'button',
                     {
                       class:
-                        'text-sm font-semibold rounded px-2 py-1 border border-gray-400 dark:border-gray-500 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 leading-none',
-                      onclick: () =>
-                        piece.selectMode ? piece.toggleSelectMode() : piece.toggleLineSelectMode(),
-                      title: 'Cancel selection',
-                      'aria-label': 'Cancel selection',
+                        'text-xs font-semibold rounded px-2 py-1 border border-gray-400 dark:border-gray-500 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700',
+                      onclick: () => piece.toggleSelectMode(),
+                      title: 'Select tiles (long-press a tile does the same)',
                     },
-                    '✕'
-                  )
-                : [
-                    m(
-                      'span',
-                      { class: 'text-xs text-gray-400 dark:text-gray-500 select-none' },
-                      'Select:'
-                    ),
-                    m(
-                      'button',
-                      {
-                        class:
-                          'text-xs font-semibold rounded px-2 py-1 border border-gray-400 dark:border-gray-500 text-gray-600 dark:text-gray-400',
-                        onclick: () => piece.toggleSelectMode(),
-                        'aria-pressed': String(piece.selectMode),
-                      },
-                      'Tiles'
-                    ),
-                    m(
-                      'button',
-                      {
-                        class:
-                          'text-xs font-semibold rounded px-2 py-1 border border-gray-400 dark:border-gray-500 text-gray-600 dark:text-gray-400',
-                        onclick: () => piece.toggleLineSelectMode(),
-                        'aria-pressed': String(piece.lineSelectMode),
-                      },
-                      'Lines'
-                    ),
-                  ],
+                    'Select'
+                  ),
 
               piece.selectMode &&
                 (hasSelection

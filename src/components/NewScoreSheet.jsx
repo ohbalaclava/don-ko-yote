@@ -6,11 +6,28 @@ import { TAIKO_GROUPS, ALL_JIUCHIS, getSymbolSet, visibleJiuchis } from '../data
 import { settings } from '../data/settings.js';
 import { player } from '../audio/player.js';
 
+const SECTION = 'py-4 border-b border-gray-200 dark:border-gray-700';
+
+/**
+ * Classes for a pill in the taiko / jiuchi pickers.
+ * @param {boolean} selected
+ * @returns {string}
+ */
+function pill(selected) {
+  return `rounded border px-2 py-1 text-sm font-medium ${selected ? 'bg-indigo-600 text-white border-indigo-600' : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'}`;
+}
+
 export function NewScoreSheet() {
   let taiko;
   let jiuchi;
+  // Carried over from the current score rather than asked for: the score toolbar
+  // has a BPM stepper a tap away, so a tempo field here is a third place to set
+  // one thing (toolbar, Score settings ♩) and a decision before any music exists.
   let bpm;
   let beatsPerLine;
+  // Taiko and jiuchi are the score; beats per line is only how wide a row is
+  // drawn, and defaults to the last score's value, so it starts folded away.
+  let advancedOpen = false;
 
   return {
     oninit() {
@@ -49,7 +66,7 @@ export function NewScoreSheet() {
                   '×'
                 ),
               ]),
-              m('div', { class: 'py-4 border-b border-gray-200 dark:border-gray-700' }, [
+              m('div', { class: SECTION }, [
                 m('div', { class: 'font-medium dark:text-white mb-2' }, 'Taiko'),
                 TAIKO_GROUPS.map((group) =>
                   m('div', { key: group.label, class: 'mb-2 last:mb-0' }, [
@@ -69,7 +86,7 @@ export function NewScoreSheet() {
                           'button',
                           {
                             key: t.name,
-                            class: `rounded border px-2 py-1 text-sm font-medium ${taiko === t.name ? 'bg-indigo-600 text-white border-indigo-600' : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'}`,
+                            class: pill(taiko === t.name),
                             onclick: () => {
                               taiko = t.name;
                             },
@@ -81,7 +98,7 @@ export function NewScoreSheet() {
                   ])
                 ),
               ]),
-              m('div', { class: 'py-4 border-b border-gray-200 dark:border-gray-700' }, [
+              m('div', { class: SECTION }, [
                 m('div', { class: 'font-medium dark:text-white mb-2' }, 'Jiuchi'),
                 m(
                   'div',
@@ -91,7 +108,7 @@ export function NewScoreSheet() {
                       'button',
                       {
                         key: j,
-                        class: `rounded border px-2 py-1 text-sm font-medium ${jiuchi === j ? 'bg-indigo-600 text-white border-indigo-600' : 'border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'}`,
+                        class: pill(jiuchi === j),
                         onclick: () => {
                           jiuchi = j;
                         },
@@ -102,47 +119,36 @@ export function NewScoreSheet() {
                 ),
               ]),
               m(
-                'div',
+                'button',
                 {
                   class:
-                    'flex items-center justify-between py-4 border-b border-gray-200 dark:border-gray-700',
+                    'w-full flex items-center justify-between py-3 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200',
+                  onclick: () => {
+                    advancedOpen = !advancedOpen;
+                  },
+                  'aria-expanded': String(advancedOpen),
                 },
                 [
-                  m('div', { class: 'font-medium dark:text-white' }, 'BPM'),
-                  m('input', {
-                    type: 'number',
-                    min: '0',
-                    max: '300',
-                    class:
-                      'w-16 text-right bg-gray-100 dark:bg-gray-800 dark:text-white rounded px-2 py-1 border border-gray-300 dark:border-gray-600',
-                    value: bpm,
-                    oninput: (e) => {
-                      bpm = Number(e.target.value);
-                    },
-                  }),
+                  m('span', 'More options'),
+                  m('span', { class: 'text-xs' }, advancedOpen ? '▴' : '▾'),
                 ]
               ),
-              m(
-                'div',
-                {
-                  class:
-                    'flex items-center justify-between py-4 border-b border-gray-200 dark:border-gray-700',
-                },
-                [
-                  m('div', { class: 'font-medium dark:text-white' }, 'Beats per line'),
-                  m('input', {
-                    type: 'number',
-                    min: '1',
-                    max: '32',
-                    class:
-                      'w-16 text-right bg-gray-100 dark:bg-gray-800 dark:text-white rounded px-2 py-1 border border-gray-300 dark:border-gray-600',
-                    value: beatsPerLine,
-                    oninput: (e) => {
-                      beatsPerLine = Number(e.target.value);
-                    },
-                  }),
-                ]
-              ),
+              advancedOpen
+                ? m('div', { class: `flex items-center justify-between ${SECTION}` }, [
+                    m('div', { class: 'font-medium dark:text-white' }, 'Beats per line'),
+                    m('input', {
+                      type: 'number',
+                      min: '1',
+                      max: '32',
+                      class:
+                        'w-16 text-right bg-gray-100 dark:bg-gray-800 dark:text-white rounded px-2 py-1 border border-gray-300 dark:border-gray-600',
+                      value: beatsPerLine,
+                      oninput: (e) => {
+                        beatsPerLine = Number(e.target.value);
+                      },
+                    }),
+                  ])
+                : null,
               m('div', { class: 'pt-5 flex gap-3' }, [
                 m(
                   'button',
@@ -171,7 +177,8 @@ export function NewScoreSheet() {
                         icon: settings.defaultBackground,
                         showVolume: settings.defaultShowVolume,
                         // A new score starts with one part; more are added from
-                        // `+ part` at the foot of the score, or Score settings → Parts.
+                        // `+ More → + Part` at the foot of the score, or Score
+                        // settings → Parts.
                         parts: 1,
                       });
                       patternStore.setItems([]);

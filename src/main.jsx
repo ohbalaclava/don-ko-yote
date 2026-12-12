@@ -484,9 +484,6 @@ function App() {
         m(Watermark),
         m(Header, {
           onSave: () => scoreStore.save(),
-          onOpenSettings: () => {
-            settingsOpen = true;
-          },
           onOpenScoreSettings: () => {
             scoreSettingsOpen = true;
           },
@@ -537,9 +534,6 @@ function App() {
               onNew: () => {
                 newScoreOpen = true;
               },
-              onSave: () => {
-                scoreStore.save();
-              },
               onLoad: () => {
                 loadScoreOpen = true;
               },
@@ -550,6 +544,9 @@ function App() {
               onImport: () => {
                 importSheetOpen = true;
                 m.redraw();
+              },
+              onAppSettings: () => {
+                settingsOpen = true;
               },
               onClear: () => {
                 // Undoable via history, so no blocking confirm.
