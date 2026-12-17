@@ -6,7 +6,6 @@ import { player } from '../audio/player.js';
 import { voice } from '../audio/engine.js';
 import { feedbackClick } from '../audio/feedback.js';
 import { patternStore } from '../data/patterns.js';
-import { touchDragDelay } from '../drag.js';
 import { System } from './System.jsx';
 import { SectionHeading } from './SectionHeading.jsx';
 import { NoteRow } from './NoteRow.jsx';
@@ -102,7 +101,12 @@ export function Score() {
         filter: '.block-repeat-row',
         animation: 150,
         ghostClass: 'opacity-30',
-        ...touchDragDelay,
+        // No press-and-hold here (unlike the lane and palette drags): the handle is
+        // a dedicated grip with `touch-action: none`, so a touch starting on it
+        // can never be a score scroll. With a delay, a quick deliberate drag moved
+        // past `touchStartThreshold` before it elapsed, Sortable cancelled the
+        // pending pick-up and the browser panned instead — the same press
+        // reordering or scrolling depending on how fast the finger moved.
         onStart: () => feedbackClick('pickup'),
         onEnd(evt) {
           feedbackClick('drop');

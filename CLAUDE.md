@@ -114,7 +114,7 @@ Three SortableJS mechanisms (details under `Palette.jsx`, `Lane.jsx` and `Score.
 
 1. **Palette → lane** — a clone source per palette section in the static `PALETTE_GROUP`, accepted by every lane; the clone's `onAdd` commits. A tap (no drag) adds to the selected lane instead.
 2. **Within/between lanes** — one instance per `.sounds-container[data-line-id]`, grouped by `laneGroupName(lane)` (`'sounds'` solo, `'sounds-<partId>'` in an ensemble, `'sounds-ji'` for a jiuchi definition lane); `onEnd` → `piece.moveSound` / `moveSounds`, with `domIndexToDataIndex()` mapping DOM indices to data indices around multi-sound `LigatureTile`s.
-3. **Row reordering** — `Score.jsx` on `.lines-container` via `.line-drag-handle`; `onEnd` → `piece.reorderLine`, moving every part of the system together.
+3. **Row reordering** — `Score.jsx` on `.lines-container` via `.line-drag-handle`; `onEnd` → `piece.reorderLine`, moving every part of the system together. The only one with **no press-and-hold**: the handle is a dedicated grip carrying `touch-action: none`, so a touch on it can never be a `.score-scroll` pan, and a delay only let a fast drag past `touchStartThreshold` cancel into a scroll.
 
 On a **set lane** 1 and 2 commit by division (`indicatorDiv` → `addSoundAtDiv` / `moveSoundToDiv` / `addGroupAtDiv`), so a drop sounds where the indicator showed it; a `LigatureTile` move keeps the index path. All three park the indicator with `ghostClass: 'opacity-30'`.
 
@@ -149,7 +149,7 @@ Tests live in `tests/` at the project root. Use Vitest (`npm test`), and `fake-i
 
 The app version lives in `src/version.js`. **Update it with every change to the app.** Format is `major.minor`: bump **minor** for normal changes (features, fixes, UI updates); bump **major** (minor back to 0) only for breaking changes — anything that makes existing saved data unreadable or incompatible (IndexedDB schema or exported JSON format).
 
-Current version: `3.43`.
+Current version: `3.45`.
 
 ## Adding a new symbol
 

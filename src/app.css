@@ -21,6 +21,14 @@ body {
   touch-action: manipulation;
 }
 
+/* The row-reorder grip is not a scroll surface, so the browser must never claim
+   a touch that starts on it for panning `.score-scroll` (both axes in an
+   ensemble). Without this the pan and SortableJS raced, and the same press
+   reordered or scrolled depending on how fast the finger moved. */
+.line-drag-handle {
+  touch-action: none;
+}
+
 .sortable-ghost {
   opacity: 0.3;
 }
