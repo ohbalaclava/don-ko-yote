@@ -40,6 +40,11 @@ export function MetronomeSettingsModal() {
       // Inline plays each section's drum pattern as authored, so the head-only and
       // emphasise tick options don't apply to it.
       const inlineSelected = piece.metronomeJiuchi === 'inline';
+      // Every beat-track option below is moot while the metronome is off. Count-in
+      // and the practice loop play regardless, so they stay live.
+      const off = !piece.metronome;
+      const jiuchiDisabled = off || (!hasInline && !inlineSelected);
+      const tickDisabled = off || inlineSelected;
       // Practice-loop sources: every jiuchi section in the score, in score order.
       const sections = piece.lines.filter((l) => l.type === 'jiuchi-section');
       return m(
@@ -119,7 +124,7 @@ export function MetronomeSettingsModal() {
               m(
                 'div',
                 {
-                  class: `flex items-center justify-between py-4 border-b border-gray-200 dark:border-gray-700 ${!hasInline && !inlineSelected ? 'opacity-50' : ''}`,
+                  class: `flex items-center justify-between py-4 border-b border-gray-200 dark:border-gray-700 ${jiuchiDisabled ? 'opacity-50' : ''}`,
                 },
                 [
                   m('div', [
@@ -137,7 +142,7 @@ export function MetronomeSettingsModal() {
                     // Disabled only when there is nothing to play AND the toggle is
                     // off — if a stale 'inline' survives section removal it must
                     // stay switchable back to ticks.
-                    disabled: !hasInline && !inlineSelected,
+                    disabled: jiuchiDisabled,
                     onChange: (v) => piece.setMetronome('metronomeJiuchi', v ? 'inline' : 'auto'),
                   }),
                 ]
@@ -146,7 +151,7 @@ export function MetronomeSettingsModal() {
               m(
                 'div',
                 {
-                  class: `flex items-center justify-between py-4 border-b border-gray-200 dark:border-gray-700 ${inlineSelected ? 'opacity-50' : ''}`,
+                  class: `flex items-center justify-between py-4 border-b border-gray-200 dark:border-gray-700 ${tickDisabled ? 'opacity-50' : ''}`,
                 },
                 [
                   m('div', [
@@ -159,7 +164,7 @@ export function MetronomeSettingsModal() {
                   ]),
                   m(Toggle, {
                     checked: piece.metronomeHeadOnly,
-                    disabled: inlineSelected,
+                    disabled: tickDisabled,
                     onChange: (v) => piece.setMetronome('metronomeHeadOnly', v),
                   }),
                 ]
@@ -168,7 +173,7 @@ export function MetronomeSettingsModal() {
               m(
                 'div',
                 {
-                  class: `flex items-center justify-between py-4 border-b border-gray-200 dark:border-gray-700 ${inlineSelected ? 'opacity-50' : ''}`,
+                  class: `flex items-center justify-between py-4 border-b border-gray-200 dark:border-gray-700 ${tickDisabled ? 'opacity-50' : ''}`,
                 },
                 [
                   m('div', [
@@ -181,7 +186,7 @@ export function MetronomeSettingsModal() {
                   ]),
                   m(Toggle, {
                     checked: piece.metronomeEmphasiseHead,
-                    disabled: inlineSelected,
+                    disabled: tickDisabled,
                     onChange: (v) => piece.setMetronome('metronomeEmphasiseHead', v),
                   }),
                 ]
@@ -190,7 +195,7 @@ export function MetronomeSettingsModal() {
               m(
                 'div',
                 {
-                  class: `flex items-center justify-between py-4 border-b border-gray-200 dark:border-gray-700 ${inlineSelected ? 'opacity-50' : ''}`,
+                  class: `flex items-center justify-between py-4 border-b border-gray-200 dark:border-gray-700 ${tickDisabled ? 'opacity-50' : ''}`,
                 },
                 [
                   m('div', [
@@ -203,13 +208,13 @@ export function MetronomeSettingsModal() {
                   ]),
                   m(Toggle, {
                     checked: piece.metronomeShime,
-                    disabled: inlineSelected,
+                    disabled: tickDisabled,
                     onChange: (v) => piece.setMetronome('metronomeShime', v),
                   }),
                 ]
               ),
 
-              m('div', { class: 'py-4' }, [
+              m('div', { class: `py-4 ${off ? 'opacity-50' : ''}` }, [
                 m('div', { class: 'flex items-center justify-between mb-1' }, [
                   m('div', { class: 'font-medium dark:text-white' }, 'Volume'),
                   m(
@@ -227,6 +232,7 @@ export function MetronomeSettingsModal() {
                   min: '0',
                   max: '2',
                   step: '0.05',
+                  disabled: off,
                   value: piece.metronomeVolume,
                   oninput: (e) => piece.setMetronomeVolumeLive(Number(e.target.value)),
                   onchange: (e) => piece.setMetronome('metronomeVolume', Number(e.target.value)),
