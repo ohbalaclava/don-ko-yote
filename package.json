@@ -35,7 +35,7 @@
     "lint-staged": "^17.0.4",
     "playwright": "^1.60.0",
     "prettier": "^3.8.3",
-    "vite": "8.1.6",
+    "vite": "^8.4.4",
     "vitest": "^4.1.12"
   },
   "dependencies": {
@@ -45,5 +45,11 @@
     "mithril": "^2.3.7",
     "sortablejs": "^1.15.7",
     "tailwindcss": "^4.1.11"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2",
+    "dompurify": "^3.5.1",
+    "minimatch": "^11.0.19",
+    "semver": "^7.8.6"
   }
 }
