@@ -29,11 +29,11 @@ const KAKEGOE_SAMPLES = {
  * Every taiko includes the shared kakegoe calls. Okedo has no recordings of its own,
  * so it reuses Nagado's drum set (see {@link sampleKey}).
  */
-// Nagado's drum recordings (centre DON L/R, rim KA L/R, the ki click). Shared with
+// Nagado's drum recordings (one centre DON for both hands, rim KA L/R, the ki click). Shared with
 // Okedo, which has no recordings of its own and borrows Nagado's voice.
 const NAGADO_DRUMS = {
-  'DON-L': url('DON-L.m4a'),
-  'DON-R': url('DON-R.m4a'),
+  'DON-L': url('Nagado-Low.m4a'),
+  'DON-R': url('Nagado-Low.m4a'),
   'KA-L': url('KA-L.m4a'),
   'KA-R': url('KA-R.m4a'),
   KI: url('KI.m4a'),
