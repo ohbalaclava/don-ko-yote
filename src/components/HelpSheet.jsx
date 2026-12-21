@@ -424,6 +424,10 @@ export function HelpSheet() {
                   desc: 'Load a score or pattern library from a JSON file.',
                 }),
                 m(Row, {
+                  label: 'Examples',
+                  desc: 'Ready-made scores showing what the app can do: a solo, a changing custom jiuchi and an ensemble. On the home screen and at the foot of Load; saving one makes your own copy.',
+                }),
+                m(Row, {
                   label: 'App settings',
                   desc: 'Preferences that apply to every score (see above).',
                 }),

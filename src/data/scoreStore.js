@@ -214,14 +214,34 @@ export const scoreStore = {
   },
 
   /**
+   * Loads a bundled example score (see examples.js) as an unsaved import, so the
+   * user's first save makes their own copy and the example stays pristine.
+   * @param {{ load: () => Promise<{ default: object }> }} example
+   */
+  async loadExample(example) {
+    const mod = await example.load();
+    // The piece takes ownership of what it is given, and the module is shared.
+    scoreStore.importData(structuredClone(mod.default));
+  },
+
+  /**
    * Loads a score from a JSON string into the current piece without saving it.
    * Resets undo history. piece.id is cleared so the first save creates a new record.
    * @param {string} text
    */
   importJson(text) {
+    scoreStore.importData(JSON.parse(text));
+  },
+
+  /**
+   * Loads a parsed score into the current piece without saving it: the shared
+   * body of a file import and an example load. Resets undo history; piece.id is
+   * cleared so the first save creates a new record.
+   * @param {object} data - An exported score.
+   */
+  importData(data) {
     scoreStore.clearAutosave();
     player.stop();
-    const data = JSON.parse(text);
     piece.id = null;
     piece.loadFromData(data);
     if (Array.isArray(data.lines) && data.lines.length) {

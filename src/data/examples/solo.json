@@ -1,0 +1,1716 @@
+{
+  "appVersion": "3.52",
+  "title": "Example: Solo",
+  "taiko": "Nagado",
+  "format": 2,
+  "parts": [
+    {
+      "id": "solo-p1",
+      "name": "",
+      "taiko": "Nagado",
+      "setId": null,
+      "volume": 1,
+      "muted": false
+    }
+  ],
+  "sets": [],
+  "jiuchi": "Mitsu-uchi",
+  "beatsPerLine": 8,
+  "bpm": 120,
+  "author": "kuchi·shoga",
+  "version": "",
+  "icon": null,
+  "showVolume": false,
+  "metronome": false,
+  "metronomeHeadOnly": true,
+  "metronomeEmphasiseHead": true,
+  "metronomeJiuchi": "auto",
+  "metronomeShime": false,
+  "metronomeVolume": 1,
+  "lines": [
+    {
+      "id": "solo-r0",
+      "type": "heading",
+      "text": "Intro"
+    },
+    {
+      "id": "solo-i1",
+      "lanes": [
+        {
+          "id": "solo-i1-0",
+          "partId": "solo-p1",
+          "sounds": [
+            {
+              "id": "solo-s1",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "Slow, heavy",
+              "volume": 4
+            },
+            {
+              "id": "solo-s2",
+              "name": "SU",
+              "duration": 4,
+              "instruction": ""
+            },
+            {
+              "id": "4a7a56e5-aff6-4643-8fc2-ca91c8780185",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s5",
+              "name": "SU",
+              "duration": 4,
+              "instruction": ""
+            },
+            {
+              "id": "solo-s7",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s8",
+              "name": "SU",
+              "duration": 4,
+              "instruction": ""
+            },
+            {
+              "id": "d58bcaa9-424c-477a-bb69-20d05bf7c526",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s11",
+              "name": "SU",
+              "duration": 4,
+              "instruction": ""
+            }
+          ]
+        }
+      ],
+      "repeat": 2,
+      "sounds": [
+        {
+          "id": "solo-s1",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "Slow, heavy",
+          "volume": 4
+        },
+        {
+          "id": "solo-s2",
+          "name": "SU",
+          "duration": 4,
+          "instruction": ""
+        },
+        {
+          "id": "4a7a56e5-aff6-4643-8fc2-ca91c8780185",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s5",
+          "name": "SU",
+          "duration": 4,
+          "instruction": ""
+        },
+        {
+          "id": "solo-s7",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s8",
+          "name": "SU",
+          "duration": 4,
+          "instruction": ""
+        },
+        {
+          "id": "d58bcaa9-424c-477a-bb69-20d05bf7c526",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s11",
+          "name": "SU",
+          "duration": 4,
+          "instruction": ""
+        }
+      ]
+    },
+    {
+      "id": "solo-i2",
+      "lanes": [
+        {
+          "id": "solo-i2-0",
+          "partId": "solo-p1",
+          "sounds": [
+            {
+              "id": "solo-s13",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s14",
+              "name": "KO",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s15",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s16",
+              "name": "KO",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s17",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "bb0bc6be-b266-4c29-a365-fd9b18ef8473",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s19",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s20",
+              "name": "KO",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s21",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s22",
+              "name": "KO",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s23",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s24",
+              "name": "HUP",
+              "duration": 4,
+              "instruction": ""
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "solo-s13",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s14",
+          "name": "KO",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s15",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s16",
+          "name": "KO",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s17",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "bb0bc6be-b266-4c29-a365-fd9b18ef8473",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s19",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s20",
+          "name": "KO",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s21",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s22",
+          "name": "KO",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s23",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s24",
+          "name": "HUP",
+          "duration": 4,
+          "instruction": ""
+        }
+      ]
+    },
+    {
+      "id": "solo-r3",
+      "type": "heading",
+      "text": "Main"
+    },
+    {
+      "id": "solo-r4",
+      "type": "note",
+      "text": "Lines 1–2 play twice. Keep the ma: the rests are part of the rhythm."
+    },
+    {
+      "id": "solo-m1",
+      "lanes": [
+        {
+          "id": "solo-m1-0",
+          "partId": "solo-p1",
+          "sounds": [
+            {
+              "id": "solo-s25",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s26",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s27",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s28",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s29",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s30",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s31",
+              "name": "KA",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s32",
+              "name": "RA",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s33",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s34",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s35",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s36",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s37",
+              "name": "DON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s38",
+              "name": "SU",
+              "duration": 4,
+              "instruction": ""
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "solo-s25",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s26",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s27",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s28",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s29",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s30",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s31",
+          "name": "KA",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s32",
+          "name": "RA",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s33",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s34",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s35",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s36",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s37",
+          "name": "DON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s38",
+          "name": "SU",
+          "duration": 4,
+          "instruction": ""
+        }
+      ]
+    },
+    {
+      "id": "solo-m2",
+      "lanes": [
+        {
+          "id": "solo-m2-0",
+          "partId": "solo-p1",
+          "sounds": [
+            {
+              "id": "solo-s40",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "cdb4f3c4-a38c-4091-9a8b-e4745624c38d",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s42",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s43",
+              "name": "KO",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s44",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s45",
+              "name": "KO",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s46",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s47",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s48",
+              "name": "KA",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s49",
+              "name": "RA",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s50",
+              "name": "KA",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s51",
+              "name": "RA",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "solo-s40",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "cdb4f3c4-a38c-4091-9a8b-e4745624c38d",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s42",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s43",
+          "name": "KO",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s44",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s45",
+          "name": "KO",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s46",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s47",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s48",
+          "name": "KA",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s49",
+          "name": "RA",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s50",
+          "name": "KA",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s51",
+          "name": "RA",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        }
+      ]
+    },
+    {
+      "id": "solo-b1",
+      "type": "block-repeat",
+      "lineIds": ["solo-m1", "solo-m2"],
+      "count": 2
+    },
+    {
+      "id": "solo-m3",
+      "lanes": [
+        {
+          "id": "solo-m3-0",
+          "partId": "solo-p1",
+          "sounds": [
+            {
+              "id": "solo-s52",
+              "name": "KI",
+              "hand": "B",
+              "duration": 2,
+              "instruction": "Sticks up to the left",
+              "volume": 4
+            },
+            {
+              "id": "solo-s53",
+              "name": "SU",
+              "duration": 2,
+              "instruction": ""
+            },
+            {
+              "id": "solo-s54",
+              "name": "KI",
+              "hand": "B",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s55",
+              "name": "SU",
+              "duration": 2,
+              "instruction": ""
+            },
+            {
+              "id": "solo-s56",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s57",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s58",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s59",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s60",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s61",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "6d57067c-d5b1-42a8-8793-0b4b09a545d4",
+              "name": "ka",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "5b297f1d-03e0-4e0b-87cd-e1ca926cb251",
+              "name": "ra",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s64",
+              "name": "KA",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s65",
+              "name": "RA",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "f29e19af-9fbe-439e-8f90-26a0d812839a",
+              "name": "KA",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s66",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "solo-s52",
+          "name": "KI",
+          "hand": "B",
+          "duration": 2,
+          "instruction": "Sticks up to the left",
+          "volume": 4
+        },
+        {
+          "id": "solo-s53",
+          "name": "SU",
+          "duration": 2,
+          "instruction": ""
+        },
+        {
+          "id": "solo-s54",
+          "name": "KI",
+          "hand": "B",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s55",
+          "name": "SU",
+          "duration": 2,
+          "instruction": ""
+        },
+        {
+          "id": "solo-s56",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s57",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s58",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s59",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s60",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s61",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "6d57067c-d5b1-42a8-8793-0b4b09a545d4",
+          "name": "ka",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "5b297f1d-03e0-4e0b-87cd-e1ca926cb251",
+          "name": "ra",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s64",
+          "name": "KA",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s65",
+          "name": "RA",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "f29e19af-9fbe-439e-8f90-26a0d812839a",
+          "name": "KA",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s66",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        }
+      ]
+    },
+    {
+      "id": "0d79b3a7-c7f6-4cbf-adce-b51172ea6b90",
+      "lanes": [
+        {
+          "id": "7f8818fa-a8a2-493f-8e10-c05c5016d6b5",
+          "partId": "solo-p1",
+          "sounds": [
+            {
+              "id": "7d8e2503-dab4-4c5e-afd3-93707d4346d3",
+              "name": "KI",
+              "hand": "B",
+              "duration": 2,
+              "instruction": "Sticks up to the right",
+              "volume": 4
+            },
+            {
+              "id": "d59cadbb-c808-4a28-8ead-c499b4647398",
+              "name": "SU",
+              "duration": 2,
+              "instruction": ""
+            },
+            {
+              "id": "9ccb07c7-ed96-4997-b287-c8b1fd2cf07a",
+              "name": "KI",
+              "hand": "B",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "36afafdf-e75c-4ff4-8789-318848d5b3a3",
+              "name": "SU",
+              "duration": 2,
+              "instruction": ""
+            },
+            {
+              "id": "b38a0b6d-740f-4bdc-a147-6c9760db6f4e",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "c661b75b-522c-4d94-8cf4-a88b825fab20",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "77d71400-fc74-4d17-aaa0-194d0de328ad",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "501e38e8-ed09-48a7-9d3b-6b0c520b74bf",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "d66bd41d-16b4-4080-b34a-ca25863c55dc",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "485a3941-27ff-44b0-8c74-58ed24ce585e",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "name": "ka",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2,
+              "id": "4558b82f-255b-4075-87bb-02011a5ea31a"
+            },
+            {
+              "name": "ra",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2,
+              "id": "9dd37328-f31c-4775-b0bd-665112a67012"
+            },
+            {
+              "name": "KA",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4,
+              "id": "7b27feb1-ff90-4c33-959f-dd86964543b0"
+            },
+            {
+              "name": "RA",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4,
+              "id": "9b5026d8-714c-41cb-a93c-1f87f177d0ba"
+            },
+            {
+              "name": "KA",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4,
+              "id": "5650e0ba-cb32-47d7-a499-49ed18e78639"
+            },
+            {
+              "id": "89c89cee-82b8-4c80-a722-a93a2b3b5591",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "7d8e2503-dab4-4c5e-afd3-93707d4346d3",
+          "name": "KI",
+          "hand": "B",
+          "duration": 2,
+          "instruction": "Sticks up to the right",
+          "volume": 4
+        },
+        {
+          "id": "d59cadbb-c808-4a28-8ead-c499b4647398",
+          "name": "SU",
+          "duration": 2,
+          "instruction": ""
+        },
+        {
+          "id": "9ccb07c7-ed96-4997-b287-c8b1fd2cf07a",
+          "name": "KI",
+          "hand": "B",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "36afafdf-e75c-4ff4-8789-318848d5b3a3",
+          "name": "SU",
+          "duration": 2,
+          "instruction": ""
+        },
+        {
+          "id": "b38a0b6d-740f-4bdc-a147-6c9760db6f4e",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "c661b75b-522c-4d94-8cf4-a88b825fab20",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "77d71400-fc74-4d17-aaa0-194d0de328ad",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "501e38e8-ed09-48a7-9d3b-6b0c520b74bf",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "d66bd41d-16b4-4080-b34a-ca25863c55dc",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "485a3941-27ff-44b0-8c74-58ed24ce585e",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "name": "ka",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2,
+          "id": "4558b82f-255b-4075-87bb-02011a5ea31a"
+        },
+        {
+          "name": "ra",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2,
+          "id": "9dd37328-f31c-4775-b0bd-665112a67012"
+        },
+        {
+          "name": "KA",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4,
+          "id": "7b27feb1-ff90-4c33-959f-dd86964543b0"
+        },
+        {
+          "name": "RA",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4,
+          "id": "9b5026d8-714c-41cb-a93c-1f87f177d0ba"
+        },
+        {
+          "name": "KA",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4,
+          "id": "5650e0ba-cb32-47d7-a499-49ed18e78639"
+        },
+        {
+          "id": "89c89cee-82b8-4c80-a722-a93a2b3b5591",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        }
+      ]
+    },
+    {
+      "id": "solo-r9",
+      "type": "heading",
+      "text": "Ending"
+    },
+    {
+      "id": "solo-e1",
+      "lanes": [
+        {
+          "id": "solo-e1-0",
+          "partId": "solo-p1",
+          "sounds": [
+            {
+              "id": "solo-s67",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "db6c7d21-821f-4b3f-b85a-6be5b2e1c1de",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s69",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "3f60bb30-c7bb-4963-9659-a19f0543f60b",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s71",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "Crescendo",
+              "volume": 2
+            },
+            {
+              "id": "solo-s72",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s73",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s74",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s75",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s76",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s77",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s78",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "solo-s79",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s80",
+              "name": "SU",
+              "duration": 4,
+              "instruction": ""
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "solo-s67",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "db6c7d21-821f-4b3f-b85a-6be5b2e1c1de",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s69",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "3f60bb30-c7bb-4963-9659-a19f0543f60b",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s71",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "Crescendo",
+          "volume": 2
+        },
+        {
+          "id": "solo-s72",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s73",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s74",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s75",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s76",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s77",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s78",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "solo-s79",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s80",
+          "name": "SU",
+          "duration": 4,
+          "instruction": ""
+        }
+      ]
+    },
+    {
+      "id": "solo-e2",
+      "lanes": [
+        {
+          "id": "solo-e2-0",
+          "partId": "solo-p1",
+          "sounds": [
+            {
+              "id": "solo-s82",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s83",
+              "name": "SU",
+              "duration": 4,
+              "instruction": ""
+            },
+            {
+              "id": "277abe31-e22d-4b27-b373-1981600ba0fa",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "solo-s86",
+              "name": "SU",
+              "duration": 4,
+              "instruction": ""
+            },
+            {
+              "id": "solo-s88",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "Big finish",
+              "volume": 4
+            },
+            {
+              "id": "e79221f9-6aac-4025-8b6c-83be9c3528da",
+              "name": "HA",
+              "duration": 4,
+              "instruction": ""
+            },
+            {
+              "id": "73fe7321-f35e-4764-a078-3265bdcf781d",
+              "name": "3",
+              "duration": 4,
+              "instruction": "",
+              "implicit": true
+            },
+            {
+              "id": "504630da-4626-47c5-9ec3-111ae29991a6",
+              "name": "4",
+              "duration": 4,
+              "instruction": "",
+              "implicit": true
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "solo-s82",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s83",
+          "name": "SU",
+          "duration": 4,
+          "instruction": ""
+        },
+        {
+          "id": "277abe31-e22d-4b27-b373-1981600ba0fa",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "solo-s86",
+          "name": "SU",
+          "duration": 4,
+          "instruction": ""
+        },
+        {
+          "id": "solo-s88",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "Big finish",
+          "volume": 4
+        },
+        {
+          "id": "e79221f9-6aac-4025-8b6c-83be9c3528da",
+          "name": "HA",
+          "duration": 4,
+          "instruction": ""
+        },
+        {
+          "id": "73fe7321-f35e-4764-a078-3265bdcf781d",
+          "name": "3",
+          "duration": 4,
+          "instruction": "",
+          "implicit": true
+        },
+        {
+          "id": "504630da-4626-47c5-9ec3-111ae29991a6",
+          "name": "4",
+          "duration": 4,
+          "instruction": "",
+          "implicit": true
+        }
+      ]
+    },
+    {
+      "id": "0ad8620d-5b83-491b-844f-56214330e429",
+      "lanes": [
+        {
+          "id": "c42b3465-65ba-49cd-890f-34f2aa2bf313",
+          "partId": "solo-p1",
+          "sounds": []
+        }
+      ],
+      "sounds": []
+    }
+  ],
+  "savedAt": 1797871107086,
+  "patterns": []
+}
