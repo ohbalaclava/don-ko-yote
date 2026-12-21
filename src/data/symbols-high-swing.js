@@ -5,6 +5,9 @@ export const HIGH_SWING = {
   time: 3,
   taiko: HIGH_TAIKOS,
   jiuchis: ['Shichisan'],
+  // Curated palette quick row (the collapsed palette on phones), in display
+  // order. At most QUICK_MAX (symbolSets.js), so the row fits a 375px phone.
+  quick: ['TEN', 'KEN', "TE'", 'KE', 'tsu', 'ku', 'SU'],
   symbols: [
     { name: 'TEN', duration: 3, hand: 'R', volume: 4 },
     { name: 'KEN', duration: 3, hand: 'L', volume: 4 },

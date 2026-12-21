@@ -9,6 +9,8 @@ import {
   taikoLabel,
   taikoBadge,
   SYMBOL_SETS,
+  quickSymbols,
+  QUICK_MAX,
 } from '../src/data/symbolSets.js';
 
 describe('familyForSounds', () => {
@@ -142,5 +144,32 @@ describe('taiko tunings', () => {
     for (const b of badges) expect(b).toHaveLength(2);
     expect(taikoBadge('Nagado High')).toBe('NH');
     expect(taikoBadge('Odaiko')).toBe('Od');
+  });
+});
+
+describe('quickSymbols', () => {
+  it('every set curates a quick row of its own, distinct symbols', () => {
+    for (const set of SYMBOL_SETS) {
+      const names = set.symbols.map((s) => s.name);
+      expect(set.quick.length).toBeGreaterThan(0);
+      expect(set.quick.length).toBeLessThanOrEqual(QUICK_MAX);
+      expect(new Set(set.quick).size).toBe(set.quick.length);
+      for (const n of set.quick) expect(names).toContain(n);
+    }
+  });
+
+  it('resolves curated names in curated order, skipping unknown names', () => {
+    const set = {
+      symbols: [{ name: 'A' }, { name: 'B' }, { name: 'C' }],
+      quick: ['C', 'X', 'A'],
+    };
+    expect(quickSymbols(set).map((s) => s.name)).toEqual(['C', 'A']);
+  });
+
+  it('falls back to the first symbols when a set curates none', () => {
+    const set = { symbols: Array.from({ length: 12 }, (_, i) => ({ name: `s${i}` })) };
+    expect(quickSymbols(set).map((s) => s.name)).toEqual(
+      set.symbols.slice(0, QUICK_MAX).map((s) => s.name)
+    );
   });
 });

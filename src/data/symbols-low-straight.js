@@ -5,6 +5,9 @@ export const LOW_STRAIGHT = {
   time: 4,
   taiko: LOW_TAIKOS,
   jiuchis: ['Gobu Gobu', 'Mitsu-uchi', 'Shiberoku'],
+  // Curated palette quick row (the collapsed palette on phones), in display
+  // order. At most QUICK_MAX (symbolSets.js), so the row fits a 375px phone.
+  quick: ['DON', 'KON', 'DO', 'KO', 'KA', 'RA', 'KI', 'SU'],
   symbols: [
     { name: 'DON', duration: 4, hand: 'R', volume: 4 },
     { name: 'KON', duration: 4, hand: 'L', volume: 4 },
