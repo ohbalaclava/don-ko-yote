@@ -1284,6 +1284,31 @@ export const piece = {
     m.redraw();
   },
 
+  /**
+   * Sets the tile selection to the contiguous run from `anchorId` to `toId`
+   * (either order) — what a long-press drag across a lane selects as it goes.
+   * Unlike `toggleSoundSelection` it never deselects.
+   * @param {string} lineId - Lane id.
+   * @param {string} anchorId
+   * @param {string} toId
+   * @returns {boolean} True when the selection changed.
+   */
+  selectSoundRange(lineId, anchorId, toId) {
+    const lane = findLane(piece.lines, lineId)?.lane;
+    if (!lane) return false;
+    const a = lane.sounds.findIndex((s) => s.id === anchorId);
+    const b = lane.sounds.findIndex((s) => s.id === toId);
+    if (a === -1 || b === -1) return false;
+    const ids = lane.sounds.slice(Math.min(a, b), Math.max(a, b) + 1).map((s) => s.id);
+    const sel = piece.selection;
+    if (sel.lineId === lineId && sel.anchorId === anchorId && sel.soundIds.join() === ids.join())
+      return false;
+    piece.selection = { lineId, anchorId, soundIds: ids };
+    piece.selectedLineId = lineId;
+    m.redraw();
+    return true;
+  },
+
   clearSelection() {
     piece.selectMode = false;
     piece.selection = { lineId: null, anchorId: null, soundIds: [] };

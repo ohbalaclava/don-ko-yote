@@ -155,6 +155,20 @@ describe('resolveSounds', () => {
 
 // ── pasteSounds ───────────────────────────────────────────────────────────────
 
+describe('selectSoundRange', () => {
+  it('selects the run between anchor and target, either way, never deselecting', () => {
+    add(lane().id, 'DON', 'do', 'ko', 'KA');
+    const ids = lane().sounds.map((s) => s.id);
+    piece.toggleSelectMode();
+    expect(piece.selectSoundRange(lane().id, ids[2], ids[0])).toBe(true);
+    expect(piece.selection.soundIds).toEqual(ids.slice(0, 3));
+    expect(piece.selectSoundRange(lane().id, ids[2], ids[0])).toBe(false);
+    piece.selectSoundRange(lane().id, ids[2], ids[2]);
+    expect(piece.selection.soundIds).toEqual([ids[2]]);
+    expect(piece.selection.anchorId).toBe(ids[2]);
+  });
+});
+
 describe('pasteSounds', () => {
   it('inserts after the anchor tile with fresh ids', () => {
     add(lane().id, 'DON', 'KA', 'DON');

@@ -172,7 +172,7 @@ export function HelpSheet() {
                 }),
                 m(Row, {
                   label: 'Long-press',
-                  desc: 'Hold a tile for half a second to enter tile select mode with that tile pre-selected.',
+                  desc: 'Hold a tile for half a second to enter tile select mode with that tile selected; keep holding and slide along the line to select a run.',
                 }),
                 m(Row, {
                   label: 'Drag a tile',
