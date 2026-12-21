@@ -446,6 +446,11 @@ export function Lane() {
 
   // Long-press detection: after 500ms without moving more than 5px, enters select
   // mode and selects the pressed tile. Movement cancels the timer.
+  //
+  // The press then becomes a drag-select: until the pointer lifts, the selection
+  // follows it across this lane (anchor → tile under the pointer), so the author
+  // sees what the release will select. Listeners go on the document because a
+  // touch pointer stays captured by the pressed tile and may leave the lane.
   function lpStart(e) {
     if (piece.selectMode) return;
     const tile = e.target.closest('.sound-tile[data-sound-id], [data-ligature-ids]');
@@ -460,8 +465,42 @@ export function Lane() {
       if (!piece.selectMode) {
         piece.toggleSelectMode();
         piece.toggleSoundSelection(lpLineId, lpSoundId);
+        navigator.vibrate?.(10);
+        dsBegin();
       }
     }, 500);
+  }
+
+  function dsBegin() {
+    document.addEventListener('pointermove', dsMove);
+    // Capture phase, so the release never reaches a tile's own pointerup, which
+    // would toggle the tile under it and undo what the drag selected.
+    document.addEventListener('pointerup', dsEnd, true);
+    document.addEventListener('pointercancel', dsEnd, true);
+    // The finger held still for the long-press, so no pan has begun and touchmove
+    // is still cancelable: blocking it keeps the drag from scrolling the score.
+    document.addEventListener('touchmove', dsBlockScroll, { passive: false });
+  }
+
+  function dsMove(e) {
+    const tile = document
+      .elementFromPoint(e.clientX, e.clientY)
+      ?.closest('.sound-tile[data-sound-id], [data-ligature-ids]');
+    if (!tile || tile.closest('[data-line-id]')?.dataset.lineId !== lpLineId) return;
+    const id = tile.dataset.soundId ?? tile.dataset.ligatureIds?.split(',')[0];
+    if (id) piece.selectSoundRange(lpLineId, lpSoundId, id);
+  }
+
+  function dsEnd(e) {
+    if (e.type === 'pointerup') e.stopPropagation();
+    document.removeEventListener('pointermove', dsMove);
+    document.removeEventListener('pointerup', dsEnd, true);
+    document.removeEventListener('pointercancel', dsEnd, true);
+    document.removeEventListener('touchmove', dsBlockScroll, { passive: false });
+  }
+
+  function dsBlockScroll(e) {
+    if (e.cancelable) e.preventDefault();
   }
 
   function lpMove(e) {
@@ -596,6 +635,7 @@ export function Lane() {
     },
     onremove() {
       if (sortable) sortable.destroy();
+      dsEnd({ type: 'remove' });
       if (resizeObserver) {
         resizeObserver.disconnect();
         resizeObserver = null;

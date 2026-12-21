@@ -172,7 +172,7 @@ export function HelpSheet() {
                 }),
                 m(Row, {
                   label: 'Long-press',
-                  desc: 'Hold a tile for half a second to enter tile select mode with that tile pre-selected.',
+                  desc: 'Hold a tile for half a second to enter tile select mode with that tile selected; keep holding and slide along the line to select a run.',
                 }),
                 m(Row, {
                   label: 'Drag a tile',
@@ -215,6 +215,10 @@ export function HelpSheet() {
                   desc: 'Duplicate the selected line (or the line selection).',
                 }),
                 m(Row, {
+                  label: 'Ctrl+X / C / V',
+                  desc: 'Cut, copy or paste the tile or line selection; paste with nothing selected lands on the selected line.',
+                }),
+                m(Row, {
                   label: 'Ctrl+S · + / − · ?',
                   desc: 'Save · nudge BPM · open this help.',
                 }),
@@ -224,6 +228,10 @@ export function HelpSheet() {
                 m(Row, {
                   label: 'Select button',
                   desc: 'Enter tile select mode. Tap tiles to build a contiguous selection. ✕ cancels.',
+                }),
+                m(Row, {
+                  label: 'Cut · Copy · Paste',
+                  desc: 'Copy the selected tiles to the clipboard (Cut also removes them); Paste puts them after the selection, or at the end of the selected line. Another drum keeps the sounds it has and skips the rest. Once something is copied, Paste also shows in the toolbar.',
                 }),
                 m(Row, {
                   label: 'Save pattern',
@@ -239,6 +247,10 @@ export function HelpSheet() {
                 m(Row, {
                   label: 'Lines button',
                   desc: 'Shown beside ✕ while selecting: switches tile select to line select. Tap any row (lines, headings, notes) to select it; Tiles switches back.',
+                }),
+                m(Row, {
+                  label: 'Cut · Copy · Paste',
+                  desc: 'Copy whole rows, every part with them, and paste them after the selection — into this score or another. Copied text reads as kuchi shoga anywhere else, and text like “DON do ko” pastes back in.',
                 }),
                 m(Row, { label: 'Duplicate', desc: 'Insert copies of the selected rows below.' }),
                 m(Row, {
