@@ -200,6 +200,46 @@ export function resolvePattern(pattern, symbolSet) {
   return { name: pattern.name, sounds };
 }
 
+/**
+ * Translates sounds by name into a symbol set's vocabulary, the way a palette drop
+ * does: a symbol the drum lacks is dropped (its name reported), an `implicit` beat
+ * rest passes untouched, and a name-only sound (pasted as text) takes its hand,
+ * duration and volume from the symbol. A full sound keeps everything authored —
+ * hand, instruction, volume, emphasis, `gap`.
+ * @param {Array<object>} sounds
+ * @param {{ symbols: Array<object> }|null} symbolSet
+ * @returns {{ sounds: Array<object>, missing: string[] }} Copies, ids untouched;
+ *   `missing` holds each dropped name once.
+ */
+export function resolveSounds(sounds, symbolSet) {
+  const out = [];
+  const missing = [];
+  for (const s of sounds) {
+    if (s.implicit) {
+      out.push({ ...s });
+      continue;
+    }
+    const sym = symbolSet?.symbols.find((x) => x.name === s.name);
+    if (!sym) {
+      if (!missing.includes(s.name)) missing.push(s.name);
+    } else if (s.duration != null) {
+      out.push({ ...s });
+    } else {
+      const alt = sym.alternatives?.[0];
+      out.push({
+        name: sym.name,
+        hand: sym.hand ?? alt?.hand,
+        duration: sym.duration ?? alt?.duration,
+        instruction: '',
+        ...(sym.alternatives && { alternatives: sym.alternatives }),
+        ...(sym.silent && { silent: true }),
+        ...(sym.volume != null && { volume: sym.volume }),
+      });
+    }
+  }
+  return { sounds: out, missing };
+}
+
 /** Maps a variant-gated jiuchi name to the hash variant that reveals it. */
 const VARIANT_JIUCHIS = {
   Shiberoku: 'shiberoku',

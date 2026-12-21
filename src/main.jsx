@@ -25,6 +25,7 @@ import { player } from './audio/player.js';
 import { feedbackSound, feedbackClick } from './audio/feedback.js';
 import { ensureEditTargetVisible } from './scroll.js';
 import { VERSION } from './version.js';
+import { handleCopyEvent, handlePasteEvent } from './clipboardActions.js';
 
 scoreStore.init();
 scoreStore.load();
@@ -318,6 +319,21 @@ function App() {
   }
 
   document.addEventListener('keydown', handleKeydown);
+
+  /**
+   * Whether a clipboard event belongs to the score rather than to text: only in
+   * the score view with no sheet open, and never while a field has focus or the
+   * user has selected page text — those keep the browser's own copy and paste.
+   */
+  function clipboardIsScores() {
+    const el = document.activeElement;
+    const inField = el?.tagName === 'INPUT' || el?.tagName === 'TEXTAREA' || el?.isContentEditable;
+    return scoreActive && !anySheetOpen() && !inField && !window.getSelection()?.toString();
+  }
+
+  document.addEventListener('copy', (e) => clipboardIsScores() && handleCopyEvent(e));
+  document.addEventListener('cut', (e) => clipboardIsScores() && handleCopyEvent(e));
+  document.addEventListener('paste', (e) => clipboardIsScores() && handlePasteEvent(e));
 
   return {
     view() {

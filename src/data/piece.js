@@ -1,7 +1,7 @@
 import m from 'mithril';
 import { history } from './history.js';
 import { anim } from '../anim.js';
-import { getSymbolSet, symbolSetForTaiko, SYMBOL_SETS } from './symbolSets.js';
+import { getSymbolSet, resolveSounds, symbolSetForTaiko, SYMBOL_SETS } from './symbolSets.js';
 import {
   alignDiv,
   setBlankSpans,
@@ -1203,8 +1203,17 @@ export const piece = {
     piece.metronomeVolume = v;
     m.redraw();
   },
+  /**
+   * Selects a lane. A tile selection on another lane is dropped: moving to a new
+   * line means working there, so a paste lands at its end rather than after
+   * tiles left selected somewhere else.
+   * @param {string} id - Lane id.
+   */
   selectLine(id) {
     piece.selectedLineId = id;
+    if (piece.selection.lineId && piece.selection.lineId !== id) {
+      piece.selection = { lineId: null, anchorId: null, soundIds: [] };
+    }
     m.redraw();
   },
 
@@ -1245,6 +1254,7 @@ export const piece = {
     if (idx === -1) return;
 
     const sel = piece.selection;
+    piece.selectedLineId = lineId;
 
     // No selection or different line: start a fresh single-tile selection.
     if (sel.lineId !== lineId || sel.soundIds.length === 0) {
@@ -1539,6 +1549,163 @@ export const piece = {
       piece.selectedLineId = firstLaneId(piece.lines);
     }
     piece._commit();
+  },
+
+  /**
+   * Pastes a run of sounds into a lane: after `afterSoundId` when given (the last
+   * selected tile), else appended at the lane's cursor, wrapping into the part's
+   * later systems like a palette tap. Sounds are translated by name into the lane's
+   * vocabulary (`resolveSounds`). The run's internal `gap`s are its timing: a set
+   * lane keeps them, an independent lane gets them as rests (`restsForGap`), so
+   * the music sounds the same either way and only set lanes carry gaps. In tile
+   * select mode the pasted tiles become the selection.
+   * @param {string} laneId
+   * @param {Array<object>} sounds - Payload sounds (not mutated).
+   * @param {string} [afterSoundId]
+   * @returns {{ pasted: number, missing: string[] }}
+   */
+  pasteSounds(laneId, sounds, afterSoundId) {
+    const found = findLane(piece.lines, laneId);
+    if (!found) return { pasted: 0, missing: [] };
+    const symbolSet = piece.symbolSetForLane(laneId);
+    const resolved = resolveSounds(sounds, symbolSet);
+    if (!resolved.sounds.length) return { pasted: 0, missing: resolved.missing };
+    const lane = found.lane;
+    const anchorIdx = afterSoundId ? lane.sounds.findIndex((s) => s.id === afterSoundId) : -1;
+    const startDiv =
+      anchorIdx >= 0
+        ? lane.sounds.slice(0, anchorIdx + 1).reduce((t, s) => t + (s.gap ?? 0) + s.duration, 0)
+        : laneDur(lane);
+    const run = [];
+    let pos = startDiv;
+    for (const [i, s] of resolved.sounds.entries()) {
+      const sound = { ...s, id: uid() };
+      const gap = i === 0 ? 0 : (s.gap ?? 0);
+      delete sound.gap;
+      if (gap && laneSet(lane)) sound.gap = gap;
+      else for (const r of restsForGap(symbolSet, pos, gap, piece.time)) run.push(makeSound(r));
+      run.push(sound);
+      pos += gap + s.duration;
+    }
+
+    let landed = lane;
+    if (anchorIdx >= 0) {
+      insertIntoLane(lane, run, anchorIdx + 1);
+    } else if (laneSet(lane)) {
+      // A set lane's run is one timed phrase: it moves on as a whole.
+      const span = run.reduce((t, s) => t + (s.gap ?? 0) + s.duration, 0);
+      landed = targetLane(laneId, span).lane;
+      insertIntoLane(landed, run, null);
+    } else {
+      for (const sound of run) {
+        landed = targetLane(landed.id, sound.duration).lane;
+        landed.sounds.push(sound);
+      }
+    }
+    piece.selectedLineId = landed.id;
+    if (piece.selectMode) {
+      const ids = run.map((s) => s.id);
+      const onLane = landed.sounds.filter((s) => ids.includes(s.id)).map((s) => s.id);
+      piece.selection =
+        onLane.length === ids.length
+          ? { lineId: landed.id, anchorId: ids[0], soundIds: ids }
+          : { lineId: null, anchorId: null, soundIds: [] };
+    }
+    piece._commit();
+    return { pasted: run.length, missing: resolved.missing };
+  },
+
+  /**
+   * Pastes copied rows after the last selected row (line select mode), else after
+   * the selected lane's system — where `addLine` would put a new one. Every row
+   * gets fresh ids and a block-repeat's `lineIds` follow them. Lanes map to parts
+   * by `partId` when every source part exists here (a copy within the score),
+   * else by position; a jiuchi definition row keeps its part-less lane. Systems
+   * are then normalised to this score's parts (extra lanes dropped, missing ones
+   * empty), and each lane's sounds translated into its drum's vocabulary. A copied
+   * jiuchi section is never pasted inside another one.
+   * @param {Array<object>} rows - Payload rows (not mutated).
+   * @param {Array<{ id: string }>} [sourceParts] - The copying score's parts.
+   * @returns {{ pasted: number, missing: Map<string, string[]> }} Rows pasted, and
+   *   the names each taiko had no symbol for.
+   */
+  pasteLines(rows, sourceParts = []) {
+    const missing = new Map();
+    if (!rows.length) return { pasted: 0, missing };
+    const byId = sourceParts.length > 0 && sourceParts.every((p) => piece.partById(p.id));
+    const definitions = jiuchiLineMap(rows);
+    const ids = new Map(rows.map((r) => [r.id, uid()]));
+    const out = [];
+    for (const row of rows) {
+      const copy = structuredClone(row);
+      copy.id = ids.get(row.id);
+      if (row.type === 'block-repeat') {
+        copy.lineIds = row.lineIds.map((id) => ids.get(id)).filter(Boolean);
+        if (!copy.lineIds.length) continue;
+      } else if (isSoundLine(row)) {
+        delete copy.sounds;
+        const lanes = lanesOf(row);
+        copy.lanes = definitions.has(row.id)
+          ? [{ ...lanes[0], partId: null }]
+          : lanes
+              .map((l, i) => ({ ...l, partId: byId ? l.partId : piece.parts[i]?.id }))
+              .filter((l) => l.partId);
+        copy.lanes = copy.lanes.map((l) => ({ ...structuredClone(l), id: uid() }));
+      }
+      out.push(copy);
+    }
+
+    const sel = new Set(piece.lineSelection);
+    const lastSelected = piece.lines.findLastIndex((r) => sel.has(r.id));
+    const found = findLane(piece.lines, piece.selectedLineId);
+    let at = piece.lineSelectMode && lastSelected >= 0 ? lastSelected : (found?.systemIdx ?? -1);
+    // Sections do not nest: a copied section landing inside one would split it,
+    // so it goes after the section it would land in instead.
+    if (out.some((r) => r.type === 'jiuchi-section')) {
+      piece.lines.forEach((row, i) => {
+        if (row.type !== 'jiuchi-section') return;
+        const [start, end] = jiuchiSectionSpan(piece.lines, i);
+        if (at >= start && at < end) at = end;
+      });
+    }
+    if (at >= 0) piece.lines.splice(at + 1, 0, ...out);
+    else piece.lines.push(...out);
+    piece._normaliseSystems();
+
+    for (const row of out) {
+      if (!isSoundLine(row)) continue;
+      for (const lane of row.lanes) {
+        const symbolSet = piece.symbolSetForLane(lane.id);
+        const resolved = resolveSounds(lane.sounds, symbolSet);
+        if (resolved.missing.length) {
+          const taiko = piece.taikoForLane(lane.id);
+          missing.set(taiko, [...new Set([...(missing.get(taiko) ?? []), ...resolved.missing])]);
+        }
+        const keepGaps = laneSet(lane);
+        const sounds = [];
+        let pos = 0;
+        for (const s of resolved.sounds) {
+          const sound = { ...s, id: uid() };
+          const gap = s.gap ?? 0;
+          if (!keepGaps) {
+            delete sound.gap;
+            for (const r of restsForGap(symbolSet, pos, gap, piece.time)) sounds.push(makeSound(r));
+          }
+          sounds.push(sound);
+          pos += gap + s.duration;
+        }
+        lane.sounds = sounds;
+      }
+    }
+
+    const first = out.find(isSoundLine);
+    if (first) {
+      const partId = piece.selectedPartId;
+      piece.selectedLineId = (laneFor(first, partId) ?? first.lanes[0]).id;
+    }
+    if (piece.lineSelectMode) piece.lineSelection = out.map((r) => r.id);
+    piece._commit();
+    return { pasted: out.filter((r) => r.type !== 'block-repeat').length, missing };
   },
 
   /**

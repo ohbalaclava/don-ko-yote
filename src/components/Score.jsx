@@ -13,6 +13,7 @@ import { BlockRepeatRow } from './BlockRepeatRow.jsx';
 import { DividerRow } from './DividerRow.jsx';
 import { JiuchiSectionRow } from './JiuchiSectionRow.jsx';
 import { AddRowActions } from './AddRowActions.jsx';
+import { clipboardState, copySelection, cutSelection, pasteHere } from '../clipboardActions.js';
 
 // Taikos whose samples have already been asked for, so the per-redraw check is a
 // string compare. loadSamples is itself memoised - this only avoids rescanning
@@ -31,6 +32,24 @@ function warmSamples() {
   if (key === warmedTaikos) return;
   warmedTaikos = key;
   for (const taiko of taikos) voice.preload(taiko);
+}
+
+const CLIP_BTN =
+  'text-xs font-semibold rounded px-2 py-1 border border-gray-400 dark:border-gray-500 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700';
+
+/** Paste, shown once something has been copied this session. */
+function pasteButton() {
+  if (!clipboardState.hasCopied) return null;
+  return m('button', { class: CLIP_BTN, onclick: pasteHere, title: 'Paste (Ctrl+V)' }, 'Paste');
+}
+
+/** Cut / Copy / Paste for a tile or line selection. */
+function clipboardButtons() {
+  return [
+    m('button', { class: CLIP_BTN, onclick: cutSelection, title: 'Cut (Ctrl+X)' }, 'Cut'),
+    m('button', { class: CLIP_BTN, onclick: copySelection, title: 'Copy (Ctrl+C)' }, 'Copy'),
+    pasteButton(),
+  ];
 }
 
 export function Score() {
@@ -226,6 +245,7 @@ export function Score() {
                         { class: 'text-xs text-gray-500 dark:text-gray-400' },
                         `${selCount} selected`
                       ),
+                      clipboardButtons(),
                       m(
                         'button',
                         {
@@ -250,6 +270,7 @@ export function Score() {
                       { class: 'text-xs text-gray-400 dark:text-gray-500' },
                       'Tap tiles to select'
                     )),
+              piece.selectMode && !hasSelection && pasteButton(),
 
               piece.lineSelectMode &&
                 (hasLineSelection
@@ -259,6 +280,7 @@ export function Score() {
                         { class: 'text-xs text-gray-500 dark:text-gray-400' },
                         `${lineSelCount} lines`
                       ),
+                      clipboardButtons(),
                       m(
                         'button',
                         {
@@ -292,6 +314,7 @@ export function Score() {
                       { class: 'text-xs text-gray-400 dark:text-gray-500' },
                       'Tap lines to select'
                     )),
+              !selecting && piece.selectedLineId && pasteButton(),
             ]),
 
             selecting
