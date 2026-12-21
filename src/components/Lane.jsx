@@ -422,6 +422,8 @@ function measureInstructions(wrapper, lane) {
  * width per division with no wrapping and no gaps, which is what puts beat N of
  * every part in the same column; a solo score leaves it off and keeps the
  * wrapping flex layout (and `settings.proportionalWidth`) exactly as before.
+ * `emptyLabel`, when given, is drawn faintly across the lane while it has no
+ * sounds, so an empty part's row still says whose it is.
  */
 export function Lane() {
   let sortable;
@@ -599,7 +601,7 @@ export function Lane() {
         resizeObserver = null;
       }
     },
-    view({ attrs: { lane, singleRepeat = null, aligned = false } }) {
+    view({ attrs: { lane, singleRepeat = null, aligned = false, emptyLabel = null } }) {
       const time = piece.time;
       // An aligned lane is always fixed-width-per-division: that is what makes the
       // beat columns line up across parts, so it overrides the app preference.
@@ -616,6 +618,19 @@ export function Lane() {
           style: wrapperPaddingBottom ? `padding-bottom: ${wrapperPaddingBottom}px` : '',
         },
         [
+          // Outside `.sounds-container` and inert, so SortableJS, the drop
+          // indicator and `domIndexToDataIndex` never see it; it overlays the
+          // blank gap cells of an empty set lane rather than displacing them.
+          emptyLabel && !lane.sounds.length
+            ? m(
+                'div',
+                {
+                  class:
+                    'empty-lane-label absolute left-2 top-3 h-[2.75rem] flex items-center pointer-events-none select-none whitespace-nowrap text-sm italic text-gray-400/70 dark:text-gray-500/70',
+                },
+                emptyLabel
+              )
+            : null,
           m('div', { class: 'flex items-start gap-1' }, [
             m(
               'div',
