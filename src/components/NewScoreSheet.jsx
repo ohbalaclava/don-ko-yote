@@ -2,7 +2,13 @@ import m from 'mithril';
 import { piece } from '../data/piece.js';
 import { patternStore } from '../data/patterns.js';
 import { scoreStore } from '../data/scoreStore.js';
-import { TAIKO_GROUPS, ALL_JIUCHIS, getSymbolSet, visibleJiuchis } from '../data/symbolSets.js';
+import {
+  TAIKO_GROUPS,
+  ALL_JIUCHIS,
+  getSymbolSet,
+  visibleJiuchis,
+  taikoLabel,
+} from '../data/symbolSets.js';
 import { settings } from '../data/settings.js';
 import { player } from '../audio/player.js';
 
@@ -91,7 +97,7 @@ export function NewScoreSheet() {
                               taiko = t.name;
                             },
                           },
-                          t.name
+                          taikoLabel(t.name)
                         )
                       )
                     ),

@@ -33,12 +33,13 @@ export function symbolSetForTaiko(taiko, time) {
 
 /**
  * Returns the distinct taikos usable at the given beat division, grouped by drum
- * family (High vs Low) for picker UI. A taiko qualifies when some symbol set with
- * that `time` lists it, so a jiuchi section's taiko choices are constrained to the
- * score's straight/swing feel. Taikos flagged `hidden` are omitted (they stay
- * valid in the data layer via `symbolSetForTaiko` / `getSymbolSet`).
+ * family for picker UI. A taiko qualifies when some symbol set with that `time`
+ * lists it, so a jiuchi section's taiko choices are constrained to the score's
+ * straight/swing feel. `label` is the family ('High' / 'Low', matched against
+ * {@link familyForSounds}); `heading` names the family's notation for display,
+ * since a family holds drums of both tunings.
  * @param {number} time - Divisions per beat.
- * @returns {Array<{ label: string, taikos: Array<{ name: string, skins: number }> }>}
+ * @returns {Array<{ label: string, heading: string, taikos: Array<{ name: string, skins: number }> }>}
  */
 export function taikoGroupsForTime(time) {
   const sets = SYMBOL_SETS.filter((s) => s.time === time);
@@ -48,7 +49,7 @@ export function taikoGroupsForTime(time) {
     for (const s of sets) {
       if (s.id.split('-')[0] !== family) continue;
       for (const t of s.taiko) {
-        if (t.hidden || seen.has(t.name)) continue;
+        if (seen.has(t.name)) continue;
         seen.add(t.name);
         out.push(t);
       }
@@ -56,8 +57,8 @@ export function taikoGroupsForTime(time) {
     return out;
   };
   return [
-    { label: 'High', taikos: pick('high') },
-    { label: 'Low', taikos: pick('low') },
+    { label: 'High', heading: 'TEN / KEN', taikos: pick('high') },
+    { label: 'Low', heading: 'DON / KON', taikos: pick('low') },
   ].filter((g) => g.taikos.length);
 }
 
@@ -124,14 +125,57 @@ export function primaryStrike(taiko, time) {
   return symbolSetForTaiko(taiko, time)?.symbols[0] ?? null;
 }
 
-/** Taikos grouped by drum family, for picker UI. Omits `hidden` taikos. The
- *  labels name each family's headline syllables, since choosing the taiko is
- *  what swaps the whole symbol vocabulary. Display only — unlike the labels
- *  from `taikoGroupsForTime`, nothing matches a family against these. */
+/** Taikos grouped by notation family, for picker UI. The labels name each
+ *  family's headline syllables rather than "high" / "low", since choosing the
+ *  taiko is what swaps the whole symbol vocabulary and each family holds drums of
+ *  both tunings. Display only — unlike the labels from `taikoGroupsForTime`,
+ *  nothing matches a family against these. */
 export const TAIKO_GROUPS = [
-  { label: 'High (TEN / KEN)', taikos: HIGH_STRAIGHT.taiko.filter((t) => !t.hidden) },
-  { label: 'Low (DON / KON)', taikos: LOW_STRAIGHT.taiko.filter((t) => !t.hidden) },
+  { label: 'TEN / KEN', taikos: HIGH_STRAIGHT.taiko },
+  { label: 'DON / KON', taikos: LOW_STRAIGHT.taiko },
 ];
+
+/**
+ * A taiko's entry ({ name, drum, tuning?, skins }) from whichever symbol set lists
+ * it, or null for an unknown name.
+ * @param {string} name - Stored taiko name.
+ * @returns {object|null}
+ */
+export function taikoInfo(name) {
+  for (const s of SYMBOL_SETS) {
+    const t = s.taiko.find((x) => x.name === name);
+    if (t) return t;
+  }
+  return null;
+}
+
+const TUNING_LABEL = { high: 'High', low: 'Low' };
+
+/**
+ * A taiko's display name: the drum with its tuning ('Nagado (High)') where it comes
+ * in more than one, else the stored name. Stored names stay as they are — the bare
+ * name is whichever tuning existed first — so anything shown to the user goes
+ * through this.
+ * @param {string} name - Stored taiko name.
+ * @returns {string}
+ */
+export function taikoLabel(name) {
+  const t = taikoInfo(name);
+  return t?.tuning ? `${t.drum} (${TUNING_LABEL[t.tuning]})` : (name ?? '');
+}
+
+/**
+ * A two-letter badge for a taiko, unique across the taiko list: drum initial plus
+ * tuning initial ('NH', 'SL') where the drum comes in two tunings, else the name's
+ * first two letters ('Od').
+ * @param {string} name - Stored taiko name.
+ * @returns {string}
+ */
+export function taikoBadge(name) {
+  const t = taikoInfo(name);
+  if (t?.tuning) return (t.drum[0] + t.tuning[0]).toUpperCase();
+  return (name || '').slice(0, 2).replace(/^./, (c) => c.toUpperCase());
+}
 
 /**
  * Resolves a built-in pattern's sound names against a symbol set, returning

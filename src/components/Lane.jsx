@@ -10,6 +10,7 @@ import { feedbackClick } from '../audio/feedback.js';
 import { anim } from '../anim.js';
 import { touchDragDelay } from '../drag.js';
 import { showToast } from './Toast.jsx';
+import { taikoLabel } from '../data/symbolSets.js';
 
 /**
  * The SortableJS group a lane's sounds belong to. A solo score keeps the single
@@ -206,7 +207,7 @@ function handlePaletteDrop(evt) {
     // showing the selected lane's vocabulary, so a silent no-op reads as a bug.
     const sym = piece.symbolSetForLane(toLineId).symbols.find((s) => s.name === ds.paletteSound);
     if (!sym) {
-      showToast(`${piece.taikoForLane(toLineId)} has no ${ds.paletteSound}`);
+      showToast(`${taikoLabel(piece.taikoForLane(toLineId))} has no ${ds.paletteSound}`);
       return;
     }
     addAt(sym);

@@ -3,7 +3,7 @@
 // dropped in without touching the scheduler in player.js. Taikos with a recorded
 // sample set (see samples.js) play those instead of the synth; everything else
 // falls through to synthStrike.
-import { sampleKey, getBuffer, loadSamples } from './samples.js';
+import { sampleKey, getBuffer, loadSamples, sampleRate } from './samples.js';
 import { isKakegoe } from '../data/kakegoe.js';
 
 let ctx = null;
@@ -106,13 +106,18 @@ function getNoiseBuffer(c) {
   return noiseBuffer;
 }
 
-// Base timbre per taiko family: body frequency (Hz), amplitude decay (s), and
+// Base timbre per taiko (stored name, so each tuning has its own): body frequency
+// (Hz), amplitude decay (s), and
 // whether the drum rings metallically (the atarigane / Kane hand-gong).
 const TAIKO_VOICE = {
   Shime: { freq: 320, decay: 0.16 },
+  'Shime Low': { freq: 260, decay: 0.2 },
+  'Katsugi High': { freq: 290, decay: 0.18 },
   Katsugi: { freq: 240, decay: 0.22 },
   Kane: { freq: 720, decay: 0.5, metal: true },
+  'Nagado High': { freq: 165, decay: 0.38 },
   Nagado: { freq: 130, decay: 0.45 },
+  'Okedo High': { freq: 200, decay: 0.3 },
   Okedo: { freq: 150, decay: 0.4 },
   Odaiko: { freq: 80, decay: 0.6 },
 };
@@ -297,6 +302,7 @@ function sampleStrike(sound, when, taiko, gainMul = 1) {
   g.gain.value = SAMPLE_BASE_GAIN * Math.pow(1.6, v - 4) * gainMul;
   const src = c.createBufferSource();
   src.buffer = buffer;
+  src.playbackRate.value = sampleRate(taiko);
   src.connect(g);
   g.connect(master);
   src.start(when);

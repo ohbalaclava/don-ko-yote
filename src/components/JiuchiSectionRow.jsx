@@ -2,7 +2,7 @@ import m from 'mithril';
 import { piece, lanesOf } from '../data/piece.js';
 import { anim } from '../anim.js';
 import { repeatDecoration } from './repeatDecoration.js';
-import { familyForSounds, taikoGroupsForTime } from '../data/symbolSets.js';
+import { familyForSounds, taikoGroupsForTime, taikoLabel } from '../data/symbolSets.js';
 import { player } from '../audio/player.js';
 import { jiuchiSectionSlice } from '../data/sequence.js';
 
@@ -90,7 +90,7 @@ export function JiuchiSectionRow() {
                       piece.setJiuchiSectionTaiko(section.id, t.name);
                     },
                   },
-                  t.name
+                  taikoLabel(t.name)
                 )
               )
             )

@@ -1,6 +1,7 @@
 import { jsPDF } from 'jspdf';
 import { piece, singleLineRepeatMap, jiuchiLineMap, lanesOf } from './data/piece.js';
 import { settings } from './data/settings.js';
+import { taikoLabel } from './data/symbolSets.js';
 import { effectiveVolume, groupIntoLigatures, packIntoTracks } from './util.js';
 import { tileTintPdfRgb } from './tileColor.js';
 import { uid } from './uid.js';
@@ -307,8 +308,10 @@ export async function exportPdf() {
   const ensemble = parts.length > 1;
   const metaLines = [
     ...(ensemble
-      ? parts.map((part) => (part.name ? `${part.name} — ${part.taiko}` : part.taiko))
-      : [piece.taiko ?? '']),
+      ? parts.map((part) =>
+          part.name ? `${part.name} — ${taikoLabel(part.taiko)}` : taikoLabel(part.taiko)
+        )
+      : [taikoLabel(piece.taiko)]),
     piece.jiuchi ?? '',
     piece.bpm ? `${piece.bpm} BPM` : '',
   ];
@@ -351,8 +354,12 @@ export async function exportPdf() {
    */
   function drawLaneLabel(lane, systemId, rowY, setFirst) {
     const part = piece.partById(lane.partId);
-    const name = part ? part.name || part.taiko : 'Jiuchi';
-    const sub = part ? (part.name ? part.taiko : '') : (jiuchiMap.get(systemId) ?? '');
+    const name = part ? part.name || taikoLabel(part.taiko) : 'Jiuchi';
+    const sub = part
+      ? part.name
+        ? taikoLabel(part.taiko)
+        : ''
+      : taikoLabel(jiuchiMap.get(systemId) ?? '');
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7);
@@ -564,7 +571,7 @@ export async function exportPdf() {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(7);
       doc.setTextColor(80, 130, 80);
-      doc.text(`JIUCHI · ${item.taiko}`, MARGIN, y + 3);
+      doc.text(`JIUCHI · ${taikoLabel(item.taiko)}`, MARGIN, y + 3);
       doc.setTextColor(0);
       y += 5 + LINE_GAP;
       continue;
