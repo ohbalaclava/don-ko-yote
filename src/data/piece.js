@@ -760,7 +760,7 @@ const PERSISTED_FIELDS = {
   metronomeEmphasiseHead: () => true,
   metronomeJiuchi: () => 'auto',
   metronomeShime: () => false,
-  metronomeVolume: () => 1,
+  metronomeVolume: () => 0.6,
 };
 
 /** Reads the current persisted scalar fields into a plain object. */
@@ -805,7 +805,7 @@ export const piece = {
   metronomeEmphasiseHead: true,
   metronomeJiuchi: 'auto',
   metronomeShime: false,
-  metronomeVolume: 1,
+  metronomeVolume: 0.6,
   lines: [_firstLine],
   selectedLineId: _firstLine.lanes[0].id,
 
@@ -1132,7 +1132,7 @@ export const piece = {
     piece.metronomeEmphasiseHead = true;
     piece.metronomeJiuchi = 'auto';
     piece.metronomeShime = false;
-    piece.metronomeVolume = 1;
+    piece.metronomeVolume = 0.6;
     piece.lines = [line];
     piece.selectedLineId = line.lanes[0].id;
     piece._touch();

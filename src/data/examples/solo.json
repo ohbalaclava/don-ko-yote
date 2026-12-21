@@ -26,7 +26,7 @@
   "metronomeEmphasiseHead": true,
   "metronomeJiuchi": "auto",
   "metronomeShime": false,
-  "metronomeVolume": 1,
+  "metronomeVolume": 0.6,
   "lines": [
     {
       "id": "solo-r0",
