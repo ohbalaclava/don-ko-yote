@@ -1,0 +1,1047 @@
+{
+  "appVersion": "3.52",
+  "title": "Example: Changing jiuchi",
+  "taiko": "Nagado",
+  "format": 2,
+  "parts": [
+    {
+      "id": "jc-p1",
+      "name": "",
+      "taiko": "Nagado",
+      "setId": null,
+      "volume": 1,
+      "muted": false
+    }
+  ],
+  "sets": [],
+  "jiuchi": "Mitsu-uchi",
+  "beatsPerLine": 8,
+  "bpm": 110,
+  "author": "kuchi·shoga",
+  "version": "",
+  "icon": null,
+  "showVolume": false,
+  "metronome": true,
+  "metronomeHeadOnly": true,
+  "metronomeEmphasiseHead": true,
+  "metronomeJiuchi": "inline",
+  "metronomeShime": false,
+  "metronomeVolume": 1,
+  "lines": [
+    {
+      "id": "jc-j1",
+      "type": "jiuchi-section",
+      "taiko": "Shime"
+    },
+    {
+      "id": "jc-d1",
+      "lanes": [
+        {
+          "id": "jc-d1-0",
+          "partId": null,
+          "sounds": [
+            {
+              "id": "jc-s94",
+              "name": "TEN",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "c2567cd1-b875-4132-977b-4c5da188af99",
+              "name": "KEN",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s95",
+              "name": "TE",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s96",
+              "name": "KE",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "jc-s94",
+          "name": "TEN",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "c2567cd1-b875-4132-977b-4c5da188af99",
+          "name": "KEN",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s95",
+          "name": "TE",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s96",
+          "name": "KE",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        }
+      ]
+    },
+    {
+      "id": "jc-r2",
+      "type": "heading",
+      "text": "Steady"
+    },
+    {
+      "id": "jc-r3",
+      "type": "note",
+      "text": "The green rows are custom jiuchi: the Shime loops them under the score. Press play to hear it change."
+    },
+    {
+      "id": "jc-a1",
+      "lanes": [
+        {
+          "id": "jc-a1-0",
+          "partId": "jc-p1",
+          "sounds": [
+            {
+              "id": "jc-s97",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s98",
+              "name": "SU",
+              "duration": 4,
+              "instruction": ""
+            },
+            {
+              "id": "94b9bb19-8d6f-476b-8d29-0f72fbbc7515",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s101",
+              "name": "SU",
+              "duration": 4,
+              "instruction": ""
+            },
+            {
+              "id": "jc-s103",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "353fb383-2e11-41b8-a1ac-9731caff3524",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s105",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s106",
+              "name": "SU",
+              "duration": 4,
+              "instruction": ""
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "jc-s97",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s98",
+          "name": "SU",
+          "duration": 4,
+          "instruction": ""
+        },
+        {
+          "id": "94b9bb19-8d6f-476b-8d29-0f72fbbc7515",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s101",
+          "name": "SU",
+          "duration": 4,
+          "instruction": ""
+        },
+        {
+          "id": "jc-s103",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "353fb383-2e11-41b8-a1ac-9731caff3524",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s105",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s106",
+          "name": "SU",
+          "duration": 4,
+          "instruction": ""
+        }
+      ]
+    },
+    {
+      "id": "jc-a2",
+      "lanes": [
+        {
+          "id": "jc-a2-0",
+          "partId": "jc-p1",
+          "sounds": [
+            {
+              "id": "jc-s108",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s109",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s110",
+              "name": "KO",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s111",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s112",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s113",
+              "name": "KO",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s114",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s115",
+              "name": "KA",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s116",
+              "name": "RA",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s117",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s118",
+              "name": "HUP",
+              "duration": 4,
+              "instruction": ""
+            }
+          ]
+        }
+      ],
+      "repeat": 2,
+      "sounds": [
+        {
+          "id": "jc-s108",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s109",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s110",
+          "name": "KO",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s111",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s112",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s113",
+          "name": "KO",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s114",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s115",
+          "name": "KA",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s116",
+          "name": "RA",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s117",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s118",
+          "name": "HUP",
+          "duration": 4,
+          "instruction": ""
+        }
+      ]
+    },
+    {
+      "id": "jc-j2",
+      "type": "jiuchi-section",
+      "taiko": "Shime Low"
+    },
+    {
+      "id": "jc-d2",
+      "lanes": [
+        {
+          "id": "jc-d2-0",
+          "partId": null,
+          "sounds": [
+            {
+              "id": "jc-s119",
+              "name": "te",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 3
+            },
+            {
+              "id": "jc-s120",
+              "name": "ke",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 3
+            },
+            {
+              "id": "jc-s121",
+              "name": "te",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 3
+            },
+            {
+              "id": "jc-s122",
+              "name": "ke",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 3
+            },
+            {
+              "id": "jc-s123",
+              "name": "TE",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s124",
+              "name": "te",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 3
+            },
+            {
+              "id": "jc-s125",
+              "name": "ke",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 3
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "jc-s119",
+          "name": "te",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 3
+        },
+        {
+          "id": "jc-s120",
+          "name": "ke",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 3
+        },
+        {
+          "id": "jc-s121",
+          "name": "te",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 3
+        },
+        {
+          "id": "jc-s122",
+          "name": "ke",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 3
+        },
+        {
+          "id": "jc-s123",
+          "name": "TE",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s124",
+          "name": "te",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 3
+        },
+        {
+          "id": "jc-s125",
+          "name": "ke",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 3
+        }
+      ]
+    },
+    {
+      "id": "jc-r8",
+      "type": "heading",
+      "text": "Driving"
+    },
+    {
+      "id": "jc-b1",
+      "lanes": [
+        {
+          "id": "jc-b1-0",
+          "partId": "jc-p1",
+          "sounds": [
+            {
+              "id": "jc-s126",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s127",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "jc-s128",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "jc-s129",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "3107b5e8-b499-4a54-9b7f-ac218ffe0a40",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s131",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "jc-s132",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "jc-s133",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s134",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "3b6dbbf7-82ec-4def-a307-a1ac0bc8a024",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s136",
+              "name": "KA",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s137",
+              "name": "RA",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s138",
+              "name": "KA",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s139",
+              "name": "RA",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            }
+          ]
+        }
+      ],
+      "repeat": 2,
+      "sounds": [
+        {
+          "id": "jc-s126",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s127",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "jc-s128",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "jc-s129",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "3107b5e8-b499-4a54-9b7f-ac218ffe0a40",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s131",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "jc-s132",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "jc-s133",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s134",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "3b6dbbf7-82ec-4def-a307-a1ac0bc8a024",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s136",
+          "name": "KA",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s137",
+          "name": "RA",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s138",
+          "name": "KA",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s139",
+          "name": "RA",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        }
+      ]
+    },
+    {
+      "id": "jc-b2",
+      "lanes": [
+        {
+          "id": "jc-b2-0",
+          "partId": "jc-p1",
+          "sounds": [
+            {
+              "id": "jc-s140",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "32666f84-2e79-43a4-b422-d75f1aed8fd5",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s142",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "6d109841-6cf0-4378-9cd0-188840efa197",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s144",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "jc-s145",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "jc-s146",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "jc-s147",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "jc-s148",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "jc-s149",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "jc-s150",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "jc-s151",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2
+            },
+            {
+              "id": "jc-s152",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "jc-s153",
+              "name": "SO",
+              "duration": 4,
+              "instruction": ""
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "jc-s140",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "32666f84-2e79-43a4-b422-d75f1aed8fd5",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s142",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "6d109841-6cf0-4378-9cd0-188840efa197",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s144",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "jc-s145",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "jc-s146",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "jc-s147",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "jc-s148",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "jc-s149",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "jc-s150",
+          "name": "do",
+          "hand": "R",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "jc-s151",
+          "name": "ko",
+          "hand": "L",
+          "duration": 1,
+          "instruction": "",
+          "volume": 2
+        },
+        {
+          "id": "jc-s152",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "jc-s153",
+          "name": "SO",
+          "duration": 4,
+          "instruction": ""
+        }
+      ]
+    }
+  ],
+  "savedAt": 1797871446193,
+  "patterns": []
+}

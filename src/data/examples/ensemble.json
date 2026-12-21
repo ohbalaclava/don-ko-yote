@@ -1,0 +1,669 @@
+{
+  "appVersion": "3.52",
+  "title": "Example: Ensemble",
+  "taiko": "Nagado",
+  "format": 2,
+  "parts": [
+    {
+      "id": "ens-p1",
+      "name": "Lead",
+      "taiko": "Nagado",
+      "setId": null,
+      "volume": 1,
+      "muted": false
+    },
+    {
+      "id": "ens-p2",
+      "name": "",
+      "taiko": "Shime",
+      "setId": null,
+      "volume": 1,
+      "muted": false
+    },
+    {
+      "id": "ens-p3",
+      "name": "",
+      "taiko": "Okedo",
+      "setId": "ens-set1",
+      "volume": 1,
+      "muted": false
+    },
+    {
+      "id": "ens-p4",
+      "name": "",
+      "taiko": "Nagado High",
+      "setId": "ens-set1",
+      "volume": 1,
+      "muted": false
+    }
+  ],
+  "sets": [
+    {
+      "id": "ens-set1",
+      "name": "Player 3"
+    }
+  ],
+  "jiuchi": "Mitsu-uchi",
+  "beatsPerLine": 4,
+  "bpm": 116,
+  "author": "kuchi·shoga",
+  "version": "",
+  "icon": null,
+  "showVolume": false,
+  "metronome": false,
+  "metronomeHeadOnly": true,
+  "metronomeEmphasiseHead": true,
+  "metronomeJiuchi": "auto",
+  "metronomeShime": false,
+  "metronomeVolume": 1,
+  "lines": [
+    {
+      "id": "ens-r0",
+      "type": "heading",
+      "text": "Groove"
+    },
+    {
+      "id": "ens-r1",
+      "type": "note",
+      "text": "Player 3 plays two drums (bracketed): their lanes are blank where the other drum is struck."
+    },
+    {
+      "id": "ens-l1",
+      "lanes": [
+        {
+          "id": "ens-l1-0",
+          "partId": "ens-p1",
+          "sounds": [
+            {
+              "id": "ens-s154",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "824773a1-96c8-4830-826e-45e2f837f8c9",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s156",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s157",
+              "name": "KO",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s158",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            }
+          ]
+        },
+        {
+          "id": "ens-l1-1",
+          "partId": "ens-p2",
+          "sounds": [
+            {
+              "id": "ens-s159",
+              "name": "TEN",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s160",
+              "name": "ten",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 3
+            },
+            {
+              "id": "ens-s161",
+              "name": "ken",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 3
+            },
+            {
+              "id": "ens-s162",
+              "name": "TEN",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s163",
+              "name": "ten",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 3
+            },
+            {
+              "id": "ens-s164",
+              "name": "ken",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 3
+            }
+          ]
+        },
+        {
+          "id": "ens-l1-2",
+          "partId": "ens-p3",
+          "sounds": [
+            {
+              "id": "ens-s165",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s166",
+              "name": "do",
+              "hand": "R",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2,
+              "gap": 4
+            },
+            {
+              "id": "ens-s167",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4,
+              "gap": 3
+            }
+          ]
+        },
+        {
+          "id": "ens-l1-3",
+          "partId": "ens-p4",
+          "sounds": [
+            {
+              "id": "ens-s168",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s169",
+              "name": "ko",
+              "hand": "L",
+              "duration": 1,
+              "instruction": "",
+              "volume": 2,
+              "gap": 5
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "ens-s154",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "824773a1-96c8-4830-826e-45e2f837f8c9",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "ens-s156",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "ens-s157",
+          "name": "KO",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "ens-s158",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        }
+      ]
+    },
+    {
+      "id": "ens-l2",
+      "lanes": [
+        {
+          "id": "ens-l2-0",
+          "partId": "ens-p1",
+          "sounds": [
+            {
+              "id": "ens-s170",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s171",
+              "name": "KA",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s172",
+              "name": "RA",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s173",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s174",
+              "name": "KO",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s175",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            }
+          ]
+        },
+        {
+          "id": "ens-l2-1",
+          "partId": "ens-p2",
+          "sounds": [
+            {
+              "id": "ens-s176",
+              "name": "TEN",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "94b8feba-4e71-4209-9815-58d8ec9f87e3",
+              "name": "TE",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "296997ea-3051-4464-99ae-90042be54c32",
+              "name": "KE",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s179",
+              "name": "TEN",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "45c961b5-55fa-4396-b25f-37028e650bce",
+              "name": "TE",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "376a19a3-3cff-43be-85e5-8a4ad17de354",
+              "name": "KE",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4
+            }
+          ]
+        },
+        {
+          "id": "ens-l2-2",
+          "partId": "ens-p3",
+          "sounds": [
+            {
+              "id": "ens-s182",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s183",
+              "name": "DO",
+              "hand": "R",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4,
+              "gap": 4
+            },
+            {
+              "id": "ens-s184",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4,
+              "gap": 2
+            }
+          ]
+        },
+        {
+          "id": "ens-l2-3",
+          "partId": "ens-p4",
+          "sounds": [
+            {
+              "id": "ens-s185",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4,
+              "gap": 4
+            },
+            {
+              "id": "ens-s186",
+              "name": "KO",
+              "hand": "L",
+              "duration": 2,
+              "instruction": "",
+              "volume": 4,
+              "gap": 2
+            },
+            {
+              "id": "ens-s187",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "ens-s170",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "ens-s171",
+          "name": "KA",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "ens-s172",
+          "name": "RA",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "ens-s173",
+          "name": "DO",
+          "hand": "R",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "ens-s174",
+          "name": "KO",
+          "hand": "L",
+          "duration": 2,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "ens-s175",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        }
+      ]
+    },
+    {
+      "id": "ens-b1",
+      "type": "block-repeat",
+      "lineIds": ["ens-l1", "ens-l2"],
+      "count": 2
+    },
+    {
+      "id": "ens-r5",
+      "type": "heading",
+      "text": "Ending"
+    },
+    {
+      "id": "ens-l3",
+      "lanes": [
+        {
+          "id": "ens-l3-0",
+          "partId": "ens-p1",
+          "sounds": [
+            {
+              "id": "ens-s188",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "6939c11d-4e83-4a5c-81e3-4e0a5957cd14",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s190",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s191",
+              "name": "HUP",
+              "duration": 4,
+              "instruction": ""
+            }
+          ]
+        },
+        {
+          "id": "ens-l3-1",
+          "partId": "ens-p2",
+          "sounds": [
+            {
+              "id": "ens-s192",
+              "name": "TEN",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "6d2adfba-ae9b-4d8c-839b-1922254b8722",
+              "name": "KEN",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s194",
+              "name": "TEN",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s195",
+              "name": "SO",
+              "duration": 4,
+              "instruction": ""
+            }
+          ]
+        },
+        {
+          "id": "ens-l3-2",
+          "partId": "ens-p3",
+          "sounds": [
+            {
+              "id": "ens-s196",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4
+            },
+            {
+              "id": "ens-s198",
+              "name": "DON",
+              "hand": "R",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4,
+              "gap": 12
+            }
+          ]
+        },
+        {
+          "id": "ens-l3-3",
+          "partId": "ens-p4",
+          "sounds": [
+            {
+              "id": "ens-s200",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4,
+              "gap": 8
+            },
+            {
+              "id": "ens-s201",
+              "name": "KON",
+              "hand": "L",
+              "duration": 4,
+              "instruction": "",
+              "volume": 4,
+              "gap": 4
+            }
+          ]
+        }
+      ],
+      "sounds": [
+        {
+          "id": "ens-s188",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "6939c11d-4e83-4a5c-81e3-4e0a5957cd14",
+          "name": "KON",
+          "hand": "L",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "ens-s190",
+          "name": "DON",
+          "hand": "R",
+          "duration": 4,
+          "instruction": "",
+          "volume": 4
+        },
+        {
+          "id": "ens-s191",
+          "name": "HUP",
+          "duration": 4,
+          "instruction": ""
+        }
+      ]
+    }
+  ],
+  "savedAt": 1797871813517,
+  "patterns": []
+}

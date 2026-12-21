@@ -2,6 +2,7 @@ import m from 'mithril';
 import { scoreStore } from '../data/scoreStore.js';
 import { isSoundLine } from '../data/piece.js';
 import { showToast } from './Toast.jsx';
+import { examplesList } from './ExamplesSheet.jsx';
 
 // Show the filter input only when the list is long enough for scanning to hurt.
 const SEARCH_THRESHOLD = 6;
@@ -137,6 +138,22 @@ export function LoadScoreSheet() {
                         ]
                       );
                     }),
+              // Shown even with no saved scores: that is exactly when a new user
+              // most needs something to open.
+              m(
+                'h3',
+                {
+                  class:
+                    'mt-6 mb-1 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400',
+                },
+                'Examples'
+              ),
+              examplesList({
+                onLoaded: () => {
+                  onLoaded?.();
+                  onClose();
+                },
+              }),
             ]),
           ]
         )

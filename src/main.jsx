@@ -12,6 +12,7 @@ import { ExportSheet } from './components/ExportSheet.jsx';
 import { ImportSheet } from './components/ImportSheet.jsx';
 import { NewScoreSheet } from './components/NewScoreSheet.jsx';
 import { LoadScoreSheet } from './components/LoadScoreSheet.jsx';
+import { ExamplesSheet } from './components/ExamplesSheet.jsx';
 import { HelpSheet } from './components/HelpSheet.jsx';
 import { Toast, showToast } from './components/Toast.jsx';
 import { JiuchiPatternsSheet } from './components/JiuchiPatternsSheet.jsx';
@@ -63,6 +64,7 @@ function App() {
   let importSheetOpen = false;
   let newScoreOpen = false;
   let loadScoreOpen = false;
+  let examplesOpen = false;
   let helpOpen = false;
   let jiuchiPatternsOpen = false;
 
@@ -113,6 +115,7 @@ function App() {
       importSheetOpen ||
       newScoreOpen ||
       loadScoreOpen ||
+      examplesOpen ||
       helpOpen ||
       jiuchiPatternsOpen ||
       // Opened from a part badge in the score, so its flag lives in the sheet's
@@ -127,6 +130,7 @@ function App() {
     else if (jiuchiPatternsOpen) jiuchiPatternsOpen = false;
     else if (helpOpen) helpOpen = false;
     else if (loadScoreOpen) loadScoreOpen = false;
+    else if (examplesOpen) examplesOpen = false;
     else if (newScoreOpen) newScoreOpen = false;
     else if (importSheetOpen) importSheetOpen = false;
     else if (exportSheetOpen) exportSheetOpen = false;
@@ -384,6 +388,18 @@ function App() {
               },
               'Import score'
             ),
+            m(
+              'button',
+              {
+                class:
+                  'w-full py-3 rounded-xl bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white text-base font-semibold',
+                onclick: () => {
+                  examplesOpen = true;
+                  m.redraw();
+                },
+              },
+              'Examples'
+            ),
             scoreStore.autosaveData
               ? m(
                   'div',
@@ -457,6 +473,17 @@ function App() {
             ? m(LoadScoreSheet, {
                 onClose: () => {
                   loadScoreOpen = false;
+                  m.redraw();
+                },
+                onLoaded: () => {
+                  scoreActive = true;
+                },
+              })
+            : null,
+          examplesOpen
+            ? m(ExamplesSheet, {
+                onClose: () => {
+                  examplesOpen = false;
                   m.redraw();
                 },
                 onLoaded: () => {
