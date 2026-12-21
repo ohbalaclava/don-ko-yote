@@ -7,9 +7,54 @@ import { settings } from '../data/settings.js';
 import { ensureEditTargetVisible } from '../scroll.js';
 import { formatBeats } from '../util.js';
 import { touchDragDelay } from '../drag.js';
+import { quickSymbols } from '../data/symbolSets.js';
 import { feedbackSound, feedbackClick } from '../audio/feedback.js';
 
 const SUBDIV_WIDTH_REM = 1.2; // one division = 1.2rem in the palette
+/**
+ * Palette tile width, proportional to duration. A compact (quick-row) tile
+ * sizes to its label instead: at a scale that fits a phone, every curated
+ * sound would hit the minimum width anyway, so proportion said nothing.
+ */
+function tileWidth(dur, compact) {
+  return compact ? undefined : `width:${dur * SUBDIV_WIDTH_REM}rem`;
+}
+
+/** The ⌫ button: deletes the selected lane's last sound. */
+function deleteLastButton() {
+  const lastSound = findLane(piece.lines, piece.selectedLineId)?.lane.sounds.at(-1);
+  return m(
+    'button',
+    {
+      class: `shrink-0 text-base px-1.5 py-0.5 rounded ${lastSound ? 'text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20' : 'text-gray-300 dark:text-gray-600 cursor-not-allowed'}`,
+      onclick: () => lastSound && piece.removeSound(piece.selectedLineId, lastSound.id),
+      disabled: !lastSound,
+      title: 'Delete last sound (Backspace)',
+      'aria-label': 'Delete last sound',
+    },
+    '⌫'
+  );
+}
+
+/**
+ * The phone-only toggle between the quick row and the full grid. Hidden from
+ * `sm:` up, where the full grid always shows.
+ */
+function expandToggle() {
+  const expanded = settings.paletteExpanded;
+  return m(
+    'button',
+    {
+      class:
+        'sm:hidden shrink-0 text-base px-1.5 py-0.5 rounded text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700',
+      onclick: () => settings.set('paletteExpanded', !expanded),
+      title: expanded ? 'Fewer sounds' : 'All sounds',
+      'aria-label': expanded ? 'Show fewer sounds' : 'Show all sounds',
+      'aria-expanded': String(expanded),
+    },
+    expanded ? '▾' : '▴'
+  );
+}
 
 /**
  * Turns a palette tile container into a SortableJS clone source. Dragging a
@@ -43,12 +88,15 @@ function makeCloneSource(dom, extra = {}) {
 export function Palette() {
   let soundSortable;
   let patternSortable;
+  let quickSortable;
   return {
     onremove() {
       soundSortable?.destroy();
       patternSortable?.destroy();
+      quickSortable?.destroy();
     },
     view({ attrs: { onOpenJiuchiPatterns } }) {
+      const expanded = settings.paletteExpanded;
       // Retire the onboarding hint once ~20 sounds have been placed. settings.set
       // flips the in-memory flag synchronously, so this fires at most once.
       if (!settings.paletteHintSeen) {
@@ -65,92 +113,119 @@ export function Palette() {
             'bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 p-2 flex flex-col gap-2',
         },
         [
-          m('div', [
-            m('div', { class: 'flex items-center justify-between mb-1' }, [
-              m(
-                'p',
-                {
-                  class:
-                    'text-xs text-gray-500 dark:text-gray-400 font-semibold uppercase tracking-wide',
-                },
-                // Onboarding hint retires once the user has clearly learnt the
-                // palette (~20 sounds placed in a piece).
-                settings.paletteHintSeen ? 'Sounds' : 'Sounds — tap to add · drag to any line'
-              ),
-              (() => {
-                const lastSound = findLane(piece.lines, piece.selectedLineId)?.lane.sounds.at(-1);
-                return m(
-                  'button',
-                  {
-                    class: `text-base px-2 py-0.5 rounded ${lastSound ? 'text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20' : 'text-gray-300 dark:text-gray-600 cursor-not-allowed'}`,
-                    onclick: () =>
-                      lastSound && piece.removeSound(piece.selectedLineId, lastSound.id),
-                    disabled: !lastSound,
-                    title: 'Delete last sound (Backspace)',
-                    'aria-label': 'Delete last sound',
-                  },
-                  '⌫'
-                );
-              })(),
-            ]),
-            m(
-              'div',
-              {
-                class: 'flex flex-wrap gap-1',
-                oncreate: ({ dom }) => {
-                  soundSortable = makeCloneSource(dom);
-                },
-                onremove: () => {
-                  soundSortable?.destroy();
-                  soundSortable = null;
-                },
-              },
-              [
-                piece.activeSymbolSet.symbols.map((sym) =>
-                  m(SoundPaletteTile, { key: sym.name, sym })
-                ),
-                m(ImplicitPaletteTile),
-                m(SilentPaletteTile),
-              ]
-            ),
-          ]),
-
-          m('div', { class: 'flex gap-2' }, [
-            (() => {
-              const visiblePatterns = patternStore.items.filter(
-                (p) => !p.symbolSetId || p.symbolSetId === piece.activeSymbolSet.id
-              );
-              return visiblePatterns.length > 0
-                ? m('div', { class: 'flex-1' }, [
-                    m(
-                      'div',
-                      {
-                        class: 'flex flex-wrap gap-1',
-                        oncreate: ({ dom }) => {
-                          patternSortable = makeCloneSource(dom, { filter: '.pattern-delete' });
-                        },
-                        onremove: () => {
-                          patternSortable?.destroy();
-                          patternSortable = null;
-                        },
-                      },
-                      visiblePatterns.map((p) => m(PatternPaletteTile, { key: p.id, pattern: p }))
+          // Phone, collapsed: one row of the set's curated sounds. From `sm:` up
+          // the full grid below always shows instead.
+          expanded
+            ? null
+            : m('div', { class: 'sm:hidden flex flex-col gap-1' }, [
+                settings.paletteHintSeen
+                  ? null
+                  : m(
+                      'p',
+                      { class: 'text-xs text-gray-500 dark:text-gray-400' },
+                      'Tap to add · drag to any line · ▴ for all sounds'
                     ),
-                  ])
-                : null;
-            })(),
-            piece.activeSymbolSet.patterns?.length
-              ? m(
-                  'button',
-                  {
-                    class:
-                      'self-end bg-indigo-600 hover:bg-indigo-500 text-white rounded px-3 py-1 text-sm font-semibold',
-                    onclick: onOpenJiuchiPatterns,
-                    title: 'Jiuchi patterns',
+                m('div', { class: 'flex items-center gap-1' }, [
+                  expandToggle(),
+                  m(
+                    'div',
+                    {
+                      class: 'flex-1 min-w-0 flex flex-nowrap gap-1 overflow-x-auto',
+                      oncreate: ({ dom }) => {
+                        quickSortable = makeCloneSource(dom);
+                      },
+                      onremove: () => {
+                        quickSortable?.destroy();
+                        quickSortable = null;
+                      },
+                    },
+                    [
+                      quickSymbols(piece.activeSymbolSet).map((sym) =>
+                        m(SoundPaletteTile, { key: sym.name, sym, compact: true })
+                      ),
+                      m(ImplicitPaletteTile, { compact: true }),
+                    ]
+                  ),
+                  deleteLastButton(),
+                ]),
+              ]),
+          m('div', { class: expanded ? 'flex flex-col gap-2' : 'hidden sm:flex flex-col gap-2' }, [
+            m('div', [
+              m('div', { class: 'flex items-center justify-between mb-1' }, [
+                m('div', { class: 'flex items-center gap-1' }, [
+                  expandToggle(),
+                  m(
+                    'p',
+                    {
+                      class:
+                        'text-xs text-gray-500 dark:text-gray-400 font-semibold uppercase tracking-wide',
+                    },
+                    // Onboarding hint retires once the user has clearly learnt the
+                    // palette (~20 sounds placed in a piece).
+                    settings.paletteHintSeen ? 'Sounds' : 'Sounds — tap to add · drag to any line'
+                  ),
+                ]),
+                deleteLastButton(),
+              ]),
+              m(
+                'div',
+                {
+                  class: 'flex flex-wrap gap-1',
+                  oncreate: ({ dom }) => {
+                    soundSortable = makeCloneSource(dom);
                   },
-                  'Patterns'
-                )
-              : null,
+                  onremove: () => {
+                    soundSortable?.destroy();
+                    soundSortable = null;
+                  },
+                },
+                [
+                  piece.activeSymbolSet.symbols.map((sym) =>
+                    m(SoundPaletteTile, { key: sym.name, sym })
+                  ),
+                  m(ImplicitPaletteTile),
+                  m(SilentPaletteTile),
+                ]
+              ),
+            ]),
+
+            m('div', { class: 'flex gap-2' }, [
+              (() => {
+                const visiblePatterns = patternStore.items.filter(
+                  (p) => !p.symbolSetId || p.symbolSetId === piece.activeSymbolSet.id
+                );
+                return visiblePatterns.length > 0
+                  ? m('div', { class: 'flex-1' }, [
+                      m(
+                        'div',
+                        {
+                          class: 'flex flex-wrap gap-1',
+                          oncreate: ({ dom }) => {
+                            patternSortable = makeCloneSource(dom, { filter: '.pattern-delete' });
+                          },
+                          onremove: () => {
+                            patternSortable?.destroy();
+                            patternSortable = null;
+                          },
+                        },
+                        visiblePatterns.map((p) => m(PatternPaletteTile, { key: p.id, pattern: p }))
+                      ),
+                    ])
+                  : null;
+              })(),
+              piece.activeSymbolSet.patterns?.length
+                ? m(
+                    'button',
+                    {
+                      class:
+                        'self-end bg-indigo-600 hover:bg-indigo-500 text-white rounded px-3 py-1 text-sm font-semibold',
+                      onclick: onOpenJiuchiPatterns,
+                      title: 'Jiuchi patterns',
+                    },
+                    'Patterns'
+                  )
+                : null,
+            ]),
           ]),
         ]
       );
@@ -172,7 +247,7 @@ function canTapAdd() {
 
 function SoundPaletteTile() {
   return {
-    view({ attrs: { sym } }) {
+    view({ attrs: { sym, compact } }) {
       const hand = paletteHand(sym);
       const dur = sym.duration ?? sym.alternatives?.[0]?.duration ?? 1;
       return m(
@@ -180,9 +255,8 @@ function SoundPaletteTile() {
         {
           'data-palette-tile': true,
           'data-palette-sound': sym.name,
-          class:
-            'flex flex-col items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 rounded shadow-sm px-1 py-1 select-none min-w-[1.75rem] cursor-grab active:border-indigo-400',
-          style: `width:${dur * SUBDIV_WIDTH_REM}rem`,
+          class: `flex flex-col items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 rounded shadow-sm py-1 select-none shrink-0 cursor-grab active:border-indigo-400 ${compact ? 'px-0.5 min-w-[1.5rem]' : 'px-1 min-w-[1.75rem]'}`,
+          style: tileWidth(dur, compact),
           onclick: () => {
             if (canTapAdd()) {
               feedbackSound(sym);
@@ -192,7 +266,13 @@ function SoundPaletteTile() {
           },
         },
         [
-          m('span', { class: `font-bold text-base leading-tight font-${settings.font}` }, sym.name),
+          m(
+            'span',
+            {
+              class: `font-bold ${compact ? 'text-sm' : 'text-base'} leading-tight font-${settings.font}`,
+            },
+            sym.name
+          ),
           m('span', { class: 'text-xs text-gray-400 dark:text-gray-500 font-mono' }, hand),
         ]
       );
@@ -207,15 +287,14 @@ function implicitSym() {
 
 function ImplicitPaletteTile() {
   return {
-    view() {
+    view({ attrs: { compact } }) {
       return m(
         'div',
         {
           'data-palette-tile': true,
           'data-palette-implicit': '1',
-          class:
-            'flex flex-col items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 rounded shadow-sm px-1 py-1 select-none min-w-[1.75rem] cursor-grab active:border-indigo-400',
-          style: `width:${piece.time * SUBDIV_WIDTH_REM}rem`,
+          class: `flex flex-col items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 rounded shadow-sm py-1 select-none shrink-0 cursor-grab active:border-indigo-400 ${compact ? 'px-0.5 min-w-[1.5rem]' : 'px-1 min-w-[1.75rem]'}`,
+          style: tileWidth(piece.time, compact),
           onclick: () => {
             if (canTapAdd()) {
               feedbackClick('tap');
@@ -225,7 +304,13 @@ function ImplicitPaletteTile() {
           },
         },
         [
-          m('span', { class: `font-bold text-base leading-tight font-${settings.font}` }, '—'),
+          m(
+            'span',
+            {
+              class: `font-bold ${compact ? 'text-sm' : 'text-base'} leading-tight font-${settings.font}`,
+            },
+            '—'
+          ),
           m('span', { class: 'text-xs text-gray-400 dark:text-gray-500 font-mono' }, '1–8'),
         ]
       );
@@ -247,8 +332,8 @@ function SilentPaletteTile() {
           'data-palette-tile': true,
           'data-palette-silent': '1',
           class:
-            'flex flex-col items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 rounded shadow-sm px-1 py-1 select-none min-w-[1.75rem] cursor-grab active:border-indigo-400',
-          style: `width:${piece.time * SUBDIV_WIDTH_REM}rem`,
+            'flex flex-col items-center bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 rounded shadow-sm px-1 py-1 select-none shrink-0 min-w-[1.75rem] cursor-grab active:border-indigo-400',
+          style: tileWidth(piece.time),
           onclick: () => {
             if (canTapAdd()) {
               feedbackClick('tap');

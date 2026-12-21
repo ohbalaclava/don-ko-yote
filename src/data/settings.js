@@ -18,6 +18,7 @@ export const settings = {
   colourTiles: false, // tint placed tiles by hand × skin, intensity by volume
   volume: 1, // master playback-volume multiplier (1 = default loudness)
   paletteHintSeen: false, // set once the user has placed enough sounds to know the palette
+  paletteExpanded: false, // phone palette shows the full grid rather than the quick row
   // Metronome config (on/off, head-only, emphasise, jiuchi, Shime, volume) is
   // stored per-score on `piece`, not here — see PERSISTED_FIELDS in piece.js.
 
@@ -35,6 +36,7 @@ export const settings = {
       if ('colourTiles' in saved) settings.colourTiles = saved.colourTiles;
       if ('volume' in saved) settings.volume = saved.volume;
       if ('paletteHintSeen' in saved) settings.paletteHintSeen = saved.paletteHintSeen;
+      if ('paletteExpanded' in saved) settings.paletteExpanded = saved.paletteExpanded;
     }
     setMasterVolume(settings.volume);
     applyToDOM();
@@ -56,6 +58,7 @@ export const settings = {
       colourTiles: settings.colourTiles,
       volume: settings.volume,
       paletteHintSeen: settings.paletteHintSeen,
+      paletteExpanded: settings.paletteExpanded,
     });
     applyToDOM();
     m.redraw();

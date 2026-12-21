@@ -178,6 +178,25 @@ export function taikoBadge(name) {
 }
 
 /**
+ * Most sounds a palette quick row holds: with the rest tile, ⌫ and the expand
+ * toggle beside them, more overflow a 375px-wide phone.
+ */
+export const QUICK_MAX = 7;
+
+/**
+ * The symbols of the palette's collapsed quick row: the set's curated `quick`
+ * names, in that order, resolved to its own symbol objects (a name the set
+ * lacks is skipped). A set without `quick` shows its first symbols.
+ * @param {{ symbols: Array<{ name: string }>, quick?: string[] }} symbolSet
+ * @returns {Array<object>}
+ */
+export function quickSymbols(symbolSet) {
+  if (!symbolSet.quick) return symbolSet.symbols.slice(0, QUICK_MAX);
+  const byName = new Map(symbolSet.symbols.map((s) => [s.name, s]));
+  return symbolSet.quick.map((n) => byName.get(n)).filter(Boolean);
+}
+
+/**
  * Resolves a built-in pattern's sound names against a symbol set, returning
  * a pattern whose sounds are `{ name, hand, duration }` objects ready for
  * `piece.addGroup`. Sound names that aren't found are dropped.
