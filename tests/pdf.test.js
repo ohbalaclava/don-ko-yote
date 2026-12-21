@@ -122,7 +122,7 @@ describe('exportPdf', () => {
       mockPiece.bpm = 120;
       await exportPdf();
       const texts = mockDoc.text.mock.calls.map(([t]) => t);
-      expect(texts).toContain('Shime');
+      expect(texts).toContain('Shime (High)');
       expect(texts).toContain('七三');
       expect(texts).toContain('120 BPM');
     });
@@ -300,9 +300,9 @@ describe('exportPdf — ensemble', () => {
     it('lists every part in place of the single drum', async () => {
       await exportPdf();
       const texts = textCalls().map((c) => c.text);
-      expect(texts).toContain('p0 — Nagado');
-      expect(texts).toContain('p1 — Shime');
-      expect(texts).not.toContain('Shime'); // the solo single-drum line is gone
+      expect(texts).toContain('p0 — Nagado (Low)');
+      expect(texts).toContain('p1 — Shime (High)');
+      expect(texts).not.toContain('Shime (High)'); // the solo single-drum line is gone
     });
   });
 

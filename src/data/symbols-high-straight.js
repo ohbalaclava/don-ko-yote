@@ -1,10 +1,9 @@
+import { HIGH_TAIKOS } from './taikos.js';
+
 export const HIGH_STRAIGHT = {
   id: 'high-straight',
   time: 4,
-  taiko: [
-    { name: 'Shime', skins: 1 },
-    { name: 'Katsugi', skins: 2 },
-  ],
+  taiko: HIGH_TAIKOS,
   jiuchis: ['Gobu Gobu', 'Mitsu-uchi', 'Shiberoku'],
   symbols: [
     { name: 'TEN', duration: 4, hand: 'R', volume: 4 },

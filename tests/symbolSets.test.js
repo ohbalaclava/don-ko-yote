@@ -5,7 +5,10 @@ import {
   symbolSetForTaiko,
   taikoGroupsForTime,
   timeForJiuchi,
-  TAIKO_GROUPS,
+  getSymbolSet,
+  taikoLabel,
+  taikoBadge,
+  SYMBOL_SETS,
 } from '../src/data/symbolSets.js';
 
 describe('familyForSounds', () => {
@@ -102,13 +105,42 @@ describe('taikoGroupsForTime', () => {
     for (const g of taikoGroupsForTime(4)) expect(g.taikos.length).toBeGreaterThan(0);
   });
 
-  it('omits hidden taikos (Okedo) while the data layer still resolves them', () => {
+  it('files each tuning under its notation family, not its pitch', () => {
     for (const time of [3, 4]) {
-      const names = taikoGroupsForTime(time).flatMap((g) => g.taikos.map((t) => t.name));
-      expect(names).not.toContain('Okedo');
-      expect(symbolSetForTaiko('Okedo', time)).toBeTruthy();
+      const byLabel = Object.fromEntries(
+        taikoGroupsForTime(time).map((g) => [g.label, g.taikos.map((t) => t.name)])
+      );
+      expect(byLabel.High).toEqual(
+        expect.arrayContaining(['Shime', 'Shime Low', 'Katsugi', 'Katsugi High', 'Okedo High'])
+      );
+      expect(byLabel.Low).toEqual(expect.arrayContaining(['Nagado', 'Nagado High', 'Okedo']));
     }
-    const pickerNames = TAIKO_GROUPS.flatMap((g) => g.taikos.map((t) => t.name));
-    expect(pickerNames).not.toContain('Okedo');
+  });
+});
+
+describe('taiko tunings', () => {
+  const ALL = [...new Set(SYMBOL_SETS.flatMap((s) => s.taiko.map((t) => t.name)))];
+
+  it('resolves Okedo High to the TEN notation and Okedo to DON', () => {
+    expect(getSymbolSet('Okedo High', 'Gobu Gobu')?.id).toBe('high-straight');
+    expect(getSymbolSet('Okedo', 'Gobu Gobu')?.id).toBe('low-straight');
+  });
+
+  it('labels a drum with its tuning, keeping the bare stored name meaningful', () => {
+    expect(taikoLabel('Nagado')).toBe('Nagado (Low)');
+    expect(taikoLabel('Nagado High')).toBe('Nagado (High)');
+    expect(taikoLabel('Shime')).toBe('Shime (High)');
+    expect(taikoLabel('Katsugi')).toBe('Katsugi (Low)');
+    expect(taikoLabel('Odaiko')).toBe('Odaiko');
+    expect(taikoLabel('Unknown')).toBe('Unknown');
+  });
+
+  it('gives every taiko a distinct label and two-letter badge', () => {
+    expect(new Set(ALL.map(taikoLabel)).size).toBe(ALL.length);
+    const badges = ALL.map(taikoBadge);
+    expect(new Set(badges).size).toBe(ALL.length);
+    for (const b of badges) expect(b).toHaveLength(2);
+    expect(taikoBadge('Nagado High')).toBe('NH');
+    expect(taikoBadge('Odaiko')).toBe('Od');
   });
 });

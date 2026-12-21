@@ -1,6 +1,6 @@
 import m from 'mithril';
 import { piece } from '../data/piece.js';
-import { familyForSounds, taikoGroupsForTime } from '../data/symbolSets.js';
+import { familyForSounds, taikoGroupsForTime, taikoLabel } from '../data/symbolSets.js';
 import { player } from '../audio/player.js';
 import { showToast } from './Toast.jsx';
 
@@ -44,7 +44,7 @@ function chooseSet(part, value) {
  * @param {object} part
  */
 function removePart(part) {
-  const label = part.name || part.taiko;
+  const label = part.name || taikoLabel(part.taiko);
   piece.removePart(part.id);
   showToast(`Removed ${label}`, { actionLabel: 'Undo', onAction: () => piece.undo() });
 }
@@ -76,7 +76,7 @@ export function partRow(part, idx) {
         class:
           'flex-1 min-w-0 bg-gray-100 dark:bg-gray-800 dark:text-white rounded px-2 py-1 border border-gray-300 dark:border-gray-600',
         value: part.name,
-        placeholder: part.taiko,
+        placeholder: taikoLabel(part.taiko),
         oninput: (e) => piece.setPartName(part.id, e.target.value),
       }),
       m(
@@ -148,7 +148,7 @@ export function partRow(part, idx) {
               }`,
               onclick: () => piece.setPartTaiko(part.id, t.name),
             },
-            t.name
+            taikoLabel(t.name)
           )
         )
       ),

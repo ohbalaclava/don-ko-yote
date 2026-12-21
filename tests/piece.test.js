@@ -41,6 +41,16 @@ beforeEach(() => {
 
 // ── addSound ──────────────────────────────────────────────────────────────────
 
+describe('reset defaults', () => {
+  it('opens a new score on low Nagado over Mitsu-uchi', () => {
+    piece.reset();
+    expect(piece.taiko).toBe('Nagado');
+    expect(piece.parts.map((p) => p.taiko)).toEqual(['Nagado']);
+    expect(piece.jiuchi).toBe('Mitsu-uchi');
+    expect(piece.symbolSet.id).toBe('low-straight');
+  });
+});
+
 describe('addSound', () => {
   it('appends a sound to the end of the line', () => {
     piece.addSound(line().id, sym('Don'));

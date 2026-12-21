@@ -1,5 +1,5 @@
 import m from 'mithril';
-import { TAIKO_GROUPS } from '../data/symbolSets.js';
+import { TAIKO_GROUPS, taikoLabel } from '../data/symbolSets.js';
 import { ALL_JIUCHI_SECTIONS } from '../data/sequence.js';
 import { piece } from '../data/piece.js';
 import { settings } from '../data/settings.js';
@@ -22,12 +22,13 @@ const SECTION_PREFIX = 'section:';
  * @returns {string}
  */
 function sectionLabel(lines, marker, idx) {
+  const drum = taikoLabel(marker.taiko);
   for (let i = lines.indexOf(marker) - 1; i >= 0; i--) {
     if (lines[i].type !== 'heading') continue;
     const text = (lines[i].text || '').trim();
-    return text ? `${marker.taiko} — ${text}` : `${marker.taiko} (section ${idx + 1})`;
+    return text ? `${drum} — ${text}` : `${drum} (section ${idx + 1})`;
   }
-  return `${marker.taiko} (section ${idx + 1})`;
+  return `${drum} (section ${idx + 1})`;
 }
 
 export function MetronomeSettingsModal() {
@@ -316,7 +317,7 @@ export function MetronomeSettingsModal() {
                                   value: t.name,
                                   selected: !player.metroSection && player.metroTaiko === t.name,
                                 },
-                                t.name
+                                taikoLabel(t.name)
                               )
                             ),
                             // The score's own jiuchi sections play as authored, on their

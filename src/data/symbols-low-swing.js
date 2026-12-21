@@ -1,13 +1,9 @@
+import { LOW_TAIKOS } from './taikos.js';
+
 export const LOW_SWING = {
   id: 'low-swing',
   time: 3,
-  taiko: [
-    { name: 'Nagado', skins: 1 },
-    // Hidden from pickers for now, but still valid in the data layer so
-    // existing Okedo scores keep loading and playing.
-    { name: 'Okedo', skins: 1, hidden: true },
-    { name: 'Odaiko', skins: 1 },
-  ],
+  taiko: LOW_TAIKOS,
   jiuchis: ['Shichisan'],
   symbols: [
     { name: 'DON', duration: 3, hand: 'R', volume: 4 },

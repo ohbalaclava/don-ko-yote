@@ -1,5 +1,6 @@
 import m from 'mithril';
 import { piece, lanesOf } from '../data/piece.js';
+import { taikoBadge, taikoLabel } from '../data/symbolSets.js';
 import { AddRowActions } from './AddRowActions.jsx';
 import { openPartSheet } from './PartSheet.jsx';
 import { Lane, laneBeatLabel } from './Lane.jsx';
@@ -54,8 +55,8 @@ function setRun(idx) {
  * Two characters identifying a part in the ensemble gutter. The gutter is
  * repeated on every lane of every system, so it is width that the music cannot
  * have: a named part gets its initials (one word → its first two letters), an
- * unnamed one the first two letters of its drum, which are unique across the
- * taiko list.
+ * unnamed one its taiko's badge (`taikoBadge`: drum and tuning initials), which
+ * is unique across the taiko list.
  * @param {{ name?: string, taiko: string }|null} part
  * @returns {string}
  */
@@ -63,8 +64,8 @@ function partBadgeLabel(part) {
   if (!part) return 'Ji';
   const words = (part.name || '').trim().split(/\s+/).filter(Boolean);
   if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
-  const source = words[0] || part.taiko;
-  return source.slice(0, 2).replace(/^./, (c) => c.toUpperCase());
+  if (!words.length) return taikoBadge(part.taiko);
+  return words[0].slice(0, 2).replace(/^./, (c) => c.toUpperCase());
 }
 
 /**
@@ -190,7 +191,12 @@ export function System() {
               ? 'bg-indigo-600 text-white'
               : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300';
         const detail = part
-          ? [part.name || null, part.taiko, muted ? 'muted' : null, soloed ? 'solo' : null]
+          ? [
+              part.name || null,
+              taikoLabel(part.taiko),
+              muted ? 'muted' : null,
+              soloed ? 'solo' : null,
+            ]
               .filter(Boolean)
               .join(' · ')
           : 'Jiuchi';

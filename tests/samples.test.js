@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { sampleKey } from '../src/audio/samples.js';
+import { sampleKey, sampleUrl, sampleRate } from '../src/audio/samples.js';
+import { SYMBOL_SETS } from '../src/data/symbolSets.js';
+
+/** Every stored taiko name, across all symbol sets. */
+const ALL_TAIKOS = [...new Set(SYMBOL_SETS.flatMap((s) => s.taiko.map((t) => t.name)))];
+
+/** The file a sound plays on a taiko, or undefined. */
+const fileFor = (sound, taiko) => sampleUrl(taiko, sampleKey(sound, taiko))?.split('/').pop();
 
 describe('sampleKey', () => {
   describe('Nagado', () => {
@@ -141,7 +148,7 @@ describe('sampleKey', () => {
       ['sore', 'sore'],
       ["so're", 'sore'], // swing variant normalises onto the same recording
     ];
-    for (const taiko of ['Nagado', 'Shime', 'Katsugi', 'Okedo', 'Odaiko']) {
+    for (const taiko of ALL_TAIKOS) {
       for (const [name, key] of cases) {
         it(`${name} on ${taiko} → ${key}`, () => {
           expect(sampleKey({ name }, taiko)).toBe(key);
@@ -171,17 +178,68 @@ describe('sampleKey', () => {
     });
   });
 
-  describe('Okedo (borrows Nagado drums)', () => {
-    it('resolves drum hits to the Nagado recordings', () => {
-      expect(sampleKey({ name: 'DON', hand: 'R' }, 'Okedo')).toBe('DON-R');
-      expect(sampleKey({ name: 'ko', hand: 'L' }, 'Okedo')).toBe('DON-L');
-      expect(sampleKey({ name: 'KA', hand: 'R' }, 'Okedo')).toBe('KA-R');
-      expect(sampleKey({ name: 'ten', hand: 'L' }, 'Okedo')).toBe('KA-L');
-      expect(sampleKey({ name: 'ki', hand: 'B' }, 'Okedo')).toBe('KI');
+  describe('Okedo (low)', () => {
+    it('plays its own centre strike, and Nagado rim / ki recordings', () => {
+      expect(fileFor({ name: 'DON', hand: 'R' }, 'Okedo')).toBe('Okedo-Low.m4a');
+      expect(fileFor({ name: 'ko', hand: 'L' }, 'Okedo')).toBe('Okedo-Low.m4a');
+      expect(fileFor({ name: 'KA', hand: 'R' }, 'Okedo')).toBe('KA-R.m4a');
+      expect(fileFor({ name: 'ra', hand: 'L' }, 'Okedo')).toBe('KA-L.m4a');
+      expect(fileFor({ name: 'ki', hand: 'B' }, 'Okedo')).toBe('KI.m4a');
     });
 
     it('returns null for a rest', () => {
       expect(sampleKey({ name: 'SU' }, 'Okedo')).toBeNull();
+    });
+  });
+
+  describe('Okedo High', () => {
+    it('plays its own recording for every strike but the buzz', () => {
+      for (const name of ['TEN', 'KEN', 'te', 'ke', 'tsu', 'ku']) {
+        expect(fileFor({ name, hand: 'R' }, 'Okedo High')).toBe('Okedo-High.m4a');
+      }
+    });
+
+    it('borrows the Katsugi front-skin buzz for zu', () => {
+      expect(fileFor({ name: 'zu', hand: 'R' }, 'Okedo High')).toBe('Katsugi-front-zu.m4a');
+    });
+  });
+
+  describe('second tunings', () => {
+    it('Shime Low has its own strike and buzz', () => {
+      expect(fileFor({ name: 'TEN', hand: 'R' }, 'Shime Low')).toBe('Shime-Low.m4a');
+      expect(fileFor({ name: 'zu', hand: 'R' }, 'Shime Low')).toBe('Shime-Low-zu.m4a');
+    });
+
+    it('Nagado High has its own centre strike and shares the rim', () => {
+      expect(fileFor({ name: 'DON', hand: 'L' }, 'Nagado High')).toBe('Nagado-High.m4a');
+      expect(fileFor({ name: 'KA', hand: 'R' }, 'Nagado High')).toBe('KA-R.m4a');
+      expect(fileFor({ name: 'DON', hand: 'L' }, 'Nagado')).toBe('Nagado-Low.m4a');
+    });
+
+    it('Katsugi High plays the Katsugi recordings, pitched up', () => {
+      for (const sound of [
+        { name: 'TEN', hand: 'R' },
+        { name: 'TEN', hand: 'R', skin: 'back' },
+        { name: 'zu', hand: 'R', skin: 'back' },
+      ]) {
+        expect(fileFor(sound, 'Katsugi High')).toBe(fileFor(sound, 'Katsugi'));
+      }
+      expect(sampleRate('Katsugi High')).toBeGreaterThan(1);
+      expect(sampleRate('Katsugi')).toBe(1);
+    });
+
+    it("every resolved key has a recording in that taiko's set", () => {
+      const sounds = SYMBOL_SETS.flatMap((s) =>
+        s.symbols.filter((x) => x.hand).map((x) => ({ set: s, sound: x }))
+      );
+      for (const { set, sound } of sounds) {
+        for (const t of set.taiko) {
+          for (const skin of t.skins === 2 ? ['front', 'back'] : ['front']) {
+            const key = sampleKey({ ...sound, skin }, t.name);
+            if (key) expect(sampleUrl(t.name, key), `${sound.name} on ${t.name}`).toBeTruthy();
+          }
+        }
+      }
     });
   });
 });
