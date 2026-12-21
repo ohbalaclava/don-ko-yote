@@ -113,7 +113,7 @@ export function makePart(opts = {}) {
   return {
     id: uid(),
     name: opts.name ?? '',
-    taiko: opts.taiko ?? _defaultTaiko,
+    taiko: opts.taiko ?? DEFAULT_TAIKO,
     setId: opts.setId ?? null,
     volume: opts.volume ?? 1,
     muted: opts.muted ?? false,
@@ -715,14 +715,17 @@ function changedLaneId(oldLines, newLines) {
   return null;
 }
 
-const _defaultSet = SYMBOL_SETS[0];
-const _defaultTaiko = _defaultSet.taiko[0].name;
-// Mitsu-uchi is the base rhythm most scores are written over, so it is what a new
-// score opens on; fall back to the set's first if it ever leaves that list.
-const _defaultJiuchi = _defaultSet.jiuchis.includes('Mitsu-uchi')
+// A new score opens on low Nagado over Mitsu-uchi — the drum and base rhythm most
+// scores are written for. Either falls back to the first available if it ever
+// leaves the symbol sets.
+const _defaultSet = getSymbolSet('Nagado', 'Mitsu-uchi') ?? SYMBOL_SETS[0];
+export const DEFAULT_TAIKO = _defaultSet.taiko.some((t) => t.name === 'Nagado')
+  ? 'Nagado'
+  : _defaultSet.taiko[0].name;
+export const DEFAULT_JIUCHI = _defaultSet.jiuchis.includes('Mitsu-uchi')
   ? 'Mitsu-uchi'
   : _defaultSet.jiuchis[0];
-const _firstPart = makePart({ taiko: _defaultTaiko });
+const _firstPart = makePart({ taiko: DEFAULT_TAIKO });
 const _firstLine = makeSystem([_firstPart.id]);
 
 /**
@@ -785,12 +788,12 @@ export const piece = {
   // The drum of part 0. Kept as a scalar — `symbolSet`, `time`, the PDF header
   // and pattern tagging all resolve through it — with the invariant
   // `piece.taiko === piece.parts[0].taiko`, maintained by setTaiko/setPartTaiko.
-  taiko: _defaultTaiko,
+  taiko: DEFAULT_TAIKO,
   /** @type {Array<{ id: string, name: string, taiko: string, setId: string|null, volume: number, muted: boolean }>} Ordered top → bottom. */
   parts: [_firstPart],
   /** @type {Array<{ id: string, name: string }>} Named taiko sets (one player, several drums). */
   sets: [],
-  jiuchi: _defaultJiuchi,
+  jiuchi: DEFAULT_JIUCHI,
   beatsPerLine: 8,
   bpm: 120,
   author: '',
@@ -1112,12 +1115,12 @@ export const piece = {
     piece.id = null;
     piece.title = 'Untitled';
     piece.format = FORMAT;
-    piece.taiko = opts.taiko ?? _defaultTaiko;
+    piece.taiko = opts.taiko ?? DEFAULT_TAIKO;
     const partCount = Math.max(1, Math.min(Math.round(Number(opts.parts) || 1), MAX_NEW_PARTS));
     piece.parts = Array.from({ length: partCount }, () => makePart({ taiko: piece.taiko }));
     piece.sets = [];
     const line = makeSystem(piece.partIds());
-    piece.jiuchi = opts.jiuchi ?? _defaultJiuchi;
+    piece.jiuchi = opts.jiuchi ?? DEFAULT_JIUCHI;
     piece.beatsPerLine = opts.beatsPerLine ?? 8;
     piece.bpm = opts.bpm ?? 120;
     piece.author = opts.author ?? '';

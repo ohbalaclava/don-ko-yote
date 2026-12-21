@@ -1,5 +1,5 @@
 import m from 'mithril';
-import { piece } from '../data/piece.js';
+import { piece, DEFAULT_TAIKO, DEFAULT_JIUCHI } from '../data/piece.js';
 import { patternStore } from '../data/patterns.js';
 import { scoreStore } from '../data/scoreStore.js';
 import {
@@ -37,8 +37,12 @@ export function NewScoreSheet() {
 
   return {
     oninit() {
-      taiko = piece.taiko;
-      jiuchi = piece.jiuchi;
+      // Always the default drum rather than the current score's: a new score is
+      // usually for the main drum, and a carried-over Shime part was a step to undo.
+      taiko = DEFAULT_TAIKO;
+      // The jiuchi carries over when that drum has it (a swing jiuchi does not
+      // exist in a straight drum's symbol set, and vice versa).
+      jiuchi = getSymbolSet(taiko, piece.jiuchi) ? piece.jiuchi : DEFAULT_JIUCHI;
       bpm = piece.bpm;
       beatsPerLine = piece.beatsPerLine;
     },
