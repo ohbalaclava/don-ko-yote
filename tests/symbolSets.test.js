@@ -168,14 +168,8 @@ describe('quickSymbols', () => {
 
   it('falls back to the first symbols when a set curates none', () => {
     const set = { symbols: Array.from({ length: 12 }, (_, i) => ({ name: `s${i}` })) };
-    expect(quickSymbols(set).map((s) => s.name)).toEqual([
-      's0',
-      's1',
-      's2',
-      's3',
-      's4',
-      's5',
-      's6',
-    ]);
+    expect(quickSymbols(set).map((s) => s.name)).toEqual(
+      set.symbols.slice(0, QUICK_MAX).map((s) => s.name)
+    );
   });
 });

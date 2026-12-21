@@ -7,7 +7,7 @@ export const HIGH_STRAIGHT = {
   jiuchis: ['Gobu Gobu', 'Mitsu-uchi', 'Shiberoku'],
   // Curated palette quick row (the collapsed palette on phones), in display
   // order. At most QUICK_MAX (symbolSets.js), so the row fits a 375px phone.
-  quick: ['TEN', 'TE', 'KE', 'SU', 'ten', 'te', 'ke'],
+  quick: ['TEN', 'KEN', 'TE', 'KE', 'tsu', 'ku', 'SU'],
   symbols: [
     { name: 'TEN', duration: 4, hand: 'R', volume: 4 },
     { name: 'KEN', duration: 4, hand: 'L', volume: 4 },

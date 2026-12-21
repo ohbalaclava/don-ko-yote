@@ -38,7 +38,8 @@ function deleteLastButton() {
 
 /**
  * The phone-only toggle between the quick row and the full grid. Hidden from
- * `sm:` up, where the full grid always shows.
+ * `sm:` up, where the full grid always shows. A bold chevron points the way the
+ * palette will move: up to open, down to fold away.
  */
 function expandToggle() {
   const expanded = settings.paletteExpanded;
@@ -46,13 +47,26 @@ function expandToggle() {
     'button',
     {
       class:
-        'sm:hidden shrink-0 text-base px-1.5 py-0.5 rounded text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700',
+        'sm:hidden shrink-0 p-1.5 rounded-md bg-gray-200 text-gray-700 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600',
       onclick: () => settings.set('paletteExpanded', !expanded),
       title: expanded ? 'Fewer sounds' : 'All sounds',
       'aria-label': expanded ? 'Show fewer sounds' : 'Show all sounds',
       'aria-expanded': String(expanded),
     },
-    expanded ? '▾' : '▴'
+    m(
+      'svg',
+      {
+        xmlns: 'http://www.w3.org/2000/svg',
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': '2.5',
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        class: 'w-5 h-5 block',
+      },
+      [m('polyline', { points: expanded ? '6 9 12 15 18 9' : '6 15 12 9 18 15' })]
+    )
   );
 }
 
@@ -123,7 +137,7 @@ export function Palette() {
                   : m(
                       'p',
                       { class: 'text-xs text-gray-500 dark:text-gray-400' },
-                      'Tap to add · drag to any line · ▴ for all sounds'
+                      'Tap to add · drag to any line · ^ for all sounds'
                     ),
                 m('div', { class: 'flex items-center gap-1' }, [
                   expandToggle(),

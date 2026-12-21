@@ -179,9 +179,10 @@ export function taikoBadge(name) {
 
 /**
  * Most sounds a palette quick row holds: with the rest tile, ⌫ and the expand
- * toggle beside them, more overflow a 375px-wide phone.
+ * toggle beside them, more overflow a 375px-wide phone (8 short names fit with
+ * nothing to spare).
  */
-export const QUICK_MAX = 7;
+export const QUICK_MAX = 8;
 
 /**
  * The symbols of the palette's collapsed quick row: the set's curated `quick`
