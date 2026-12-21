@@ -406,6 +406,9 @@ export function System() {
                     m(Lane, {
                       lane,
                       aligned: true,
+                      // The badge is two letters; an empty lane has room to say
+                      // whose it is in full, which is when it is hardest to tell.
+                      emptyLabel: part ? part.name?.trim() || taikoLabel(part.taiko) : null,
                       // The inline repeat badge belongs to the row, so it rides the
                       // first lane rather than repeating on every part.
                       singleRepeat: laneIdx === 0 ? singleRepeat : null,
