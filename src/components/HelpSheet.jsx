@@ -116,6 +116,10 @@ export function HelpSheet() {
               m(Section, { title: 'Sounds palette' }, [
                 m(Row, { label: 'Tap a sound', desc: 'Adds it to the end of the selected line.' }),
                 m(Row, {
+                  label: 'On a phone',
+                  desc: 'The palette folds to one quick row of the commonest sounds, with the rest tile and ⌫. Tap the chevron on its left to open the full palette, and again to fold it; it stays the way you left it.',
+                }),
+                m(Row, {
                   label: 'Drag a sound',
                   desc: 'Drop it onto any line to add it there — any part’s line, not only the selected one. A drum whose vocabulary has no such sound says so instead of taking it.',
                 }),
@@ -210,7 +214,7 @@ export function HelpSheet() {
               m(Section, { title: 'Editor' }, [
                 m(Row, {
                   label: '⌫',
-                  desc: 'Beside the Sounds heading: deletes the last tile on the selected line. Backspace does the same (or deletes the tile selection) when focus is not in a text field.',
+                  desc: 'Beside the Sounds heading (in the quick row on a phone): deletes the last tile on the selected line. Backspace does the same (or deletes the tile selection) when focus is not in a text field.',
                 }),
                 m(Row, { label: '↺ / ↻', desc: 'Undo and redo (Ctrl+Z / Ctrl+Y).' }),
                 m(Row, { label: '− / +', desc: 'Nudge the tempo by 5 BPM for practice.' }),
@@ -325,7 +329,7 @@ export function HelpSheet() {
               m(Section, { title: 'Jiuchi sections' }, [
                 m(Row, {
                   label: 'What it is',
-                  desc: 'A green marker row that starts a base-rhythm region. The sound lines below it, up to the next heading or divider, define one loop of the jiuchi.',
+                  desc: 'A green marker row that starts a base-rhythm region. The sound lines below it, up to the next heading, divider or jiuchi section, define one loop of the jiuchi.',
                 }),
                 m(Row, {
                   label: 'During playback',
@@ -338,7 +342,7 @@ export function HelpSheet() {
                 m(Row, { label: '▶ (jiuchi)', desc: 'Preview one loop of the jiuchi on its own.' }),
                 m(Row, {
                   label: 'Metronome',
-                  desc: "Adding a jiuchi section selects the metronome's 'Inline' jiuchi so it plays your authored rhythm — change it back anytime in ▲.",
+                  desc: 'Adding a jiuchi section turns on Play custom jiuchi in the metronome ▲, so playback loops your authored rhythm. Turn it off there anytime.',
                 }),
               ]),
 
@@ -424,6 +428,10 @@ export function HelpSheet() {
                 }),
                 m(Row, { label: 'Dark mode', desc: 'Switch between light and dark themes.' }),
                 m(Row, {
+                  label: 'Colour-coded tiles',
+                  desc: 'Tint tiles by hand and skin; a stronger colour is louder. The PDF is tinted too.',
+                }),
+                m(Row, {
                   label: 'UI sounds',
                   desc: 'Audible feedback when tapping and dragging tiles.',
                 }),
@@ -471,6 +479,7 @@ export function HelpSheet() {
                   desc: 'Preferences that apply to every score (see above).',
                 }),
                 m(Row, { label: 'Clear', desc: 'Remove all sounds from the current score.' }),
+                m(Row, { label: 'Help', desc: 'This guide (or press ? with a keyboard).' }),
               ]),
             ]),
           ]

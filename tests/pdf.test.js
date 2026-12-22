@@ -15,6 +15,7 @@ const mockDoc = vi.hoisted(() => ({
   setPage: vi.fn(),
   addImage: vi.fn(),
   getTextWidth: vi.fn(() => 5),
+  splitTextToSize: vi.fn((text) => [text]),
   output: vi.fn(() => new Blob(['pdf'], { type: 'application/pdf' })),
   save: vi.fn(),
 }));
@@ -63,6 +64,7 @@ import {
   splitSystemIntoChunks,
   setRuns,
   clampLabelX,
+  pageSegments,
 } from '../src/pdf.js';
 
 beforeEach(() => {
@@ -75,6 +77,9 @@ beforeEach(() => {
   mockPiece.icon = null;
   mockPiece.lines = [];
   mockSettings.defaultBackground = null;
+  mockSettings.proportionalWidth = undefined;
+  mockDoc.getTextWidth.mockImplementation(() => 5);
+  mockDoc.splitTextToSize.mockImplementation((text) => [text]);
   mockPiece.parts = undefined;
   mockPiece.sets = undefined;
   mockPiece.partById = undefined;
@@ -125,6 +130,56 @@ describe('exportPdf', () => {
       expect(texts).toContain('Shime (High)');
       expect(texts).toContain('七三');
       expect(texts).toContain('120 BPM');
+    });
+
+    it('wraps a long title clear of the metadata and pushes the score down', async () => {
+      const firstSoundY = async (titleLines) => {
+        vi.clearAllMocks();
+        mockDoc.splitTextToSize.mockImplementation((text) =>
+          text === 'Long' ? titleLines : [text]
+        );
+        mockPiece.title = 'Long';
+        mockPiece.lines = [makeLine([makeSound({ name: 'Ka' })])];
+        await exportPdf();
+        return soundY('Ka');
+      };
+      const one = await firstSoundY(['Long']);
+      const two = await firstSoundY(['Lo', 'ng']);
+      // Width beside the 5 mm metadata: 182 − 2 × (5 + 4).
+      expect(mockDoc.splitTextToSize).toHaveBeenCalledWith('Long', 164);
+      expect(soundY('ng') - soundY('Lo')).toBe(7.5);
+      expect(two - one).toBe(7.5);
+    });
+
+    it('puts the title below metadata too wide to leave it room', async () => {
+      mockDoc.getTextWidth.mockImplementation(() => 70);
+      mockPiece.bpm = 120;
+      await exportPdf();
+      expect(mockDoc.splitTextToSize).toHaveBeenCalledWith('Test Song', 182);
+      expect(soundY('Test Song')).toBeGreaterThan(soundY('120 BPM'));
+    });
+  });
+
+  describe('gaps', () => {
+    const filledDots = () => mockDoc.circle.mock.calls.filter(([, , , style]) => style === 'F');
+
+    it('keeps the beat dots through a gap', async () => {
+      // Two beats of silence between two one-beat sounds: four beats in all.
+      mockPiece.lines = [
+        makeLine([makeSound({ duration: 4 }), makeSound({ duration: 4, gap: 8 })]),
+      ];
+      await exportPdf();
+      expect(filledDots()).toHaveLength(4);
+    });
+
+    it('keeps every subdivision dot through a gap in proportional mode', async () => {
+      mockSettings.proportionalWidth = true;
+      mockPiece.lines = [
+        makeLine([makeSound({ duration: 4 }), makeSound({ duration: 4, gap: 8 })]),
+      ];
+      await exportPdf();
+      expect(mockDoc.circle).toHaveBeenCalledTimes(16);
+      expect(filledDots()).toHaveLength(4);
     });
   });
 
@@ -206,6 +261,67 @@ describe('exportPdf', () => {
       await exportPdf();
       expect(mockDoc.addPage).toHaveBeenCalledTimes(1);
     });
+
+    it("counts a row's instructions when deciding whether it fits", async () => {
+      // 11 lines end at y=260. A 12th tile row alone (16mm) would fit under the
+      // 283 threshold, but its instruction track (9mm more) would not.
+      mockPiece.lines = [
+        ...Array.from({ length: 11 }, () => makeLine([makeSound()])),
+        makeLine([makeSound({ instruction: 'forte' })]),
+      ];
+      await exportPdf();
+      expect(mockDoc.addPage).toHaveBeenCalledTimes(1);
+      const forte = mockDoc.text.mock.calls.find(([t]) => t === 'forte');
+      expect(forte[2]).toBeLessThan(297 - 14);
+    });
+  });
+
+  describe('notes and headings', () => {
+    /** y of the first sound drawn after a note wrapped to `n` lines. */
+    async function yAfterNote(n) {
+      vi.clearAllMocks();
+      mockDoc.splitTextToSize.mockImplementation((text) =>
+        text === 'note' ? Array(n).fill(text) : [text]
+      );
+      mockPiece.lines = [
+        { id: 'n', type: 'note', text: 'note' },
+        makeLine([makeSound({ name: 'Ka' })]),
+      ];
+      await exportPdf();
+      return mockDoc.text.mock.calls.find(([t]) => t === 'Ka')[2];
+    }
+
+    it('makes room below a wrapped note for every line', async () => {
+      const one = await yAfterNote(1);
+      const three = await yAfterNote(3);
+      expect(three - one).toBe(2 * 4); // NOTE_LINE_H per extra line
+    });
+
+    it('draws each wrapped line of a heading on its own baseline', async () => {
+      mockDoc.splitTextToSize.mockImplementation((text) =>
+        text === 'first second' ? ['first', 'second'] : [text]
+      );
+      mockPiece.lines = [{ id: 'h', type: 'heading', text: 'first second' }];
+      await exportPdf();
+      const ys = ['first', 'second'].map((t) => mockDoc.text.mock.calls.find(([s]) => s === t)[2]);
+      expect(ys[1] - ys[0]).toBe(5); // HEADING_LINE_H
+    });
+
+    it('keeps a heading with the first row of the music under it', async () => {
+      // 11 lines end at y 260: the heading alone fits above the 283 mm limit,
+      // its first row does not.
+      mockPiece.lines = [
+        ...Array.from({ length: 11 }, () => makeLine([makeSound()])),
+        { id: 'h', type: 'heading', text: 'Section B' },
+        makeLine([makeSound({ name: 'Ka' })]),
+      ];
+      await exportPdf();
+      expect(mockDoc.addPage).toHaveBeenCalledTimes(1);
+      const headingCall = mockDoc.text.mock.calls.findIndex(([t]) => t === 'Section B');
+      const headingOrder = mockDoc.text.mock.invocationCallOrder[headingCall];
+      expect(headingOrder).toBeGreaterThan(mockDoc.addPage.mock.invocationCallOrder[0]);
+      expect(soundY('Section B')).toBe(14 + 4);
+    });
   });
 });
 
@@ -257,6 +373,8 @@ const PART_BEAT_W = 18.5;
 const BRACKET_X = 18.5;
 const DOT_ZONE = 3;
 const ROW_H = 16;
+// A sound's name sits DOT_ZONE + 5 mm below its row top; the row ends 8 mm on.
+const TILE_BOTTOM = 8;
 // A cell is tinted 0.3 mm inside each edge, the label box is 0.8 mm inside that,
 // and the mocked `getTextWidth` is 5 mm: a label clamped to a cell's left edge is
 // centred 3.6 mm into the cell.
@@ -345,6 +463,20 @@ describe('exportPdf — ensemble', () => {
       // A whole-beat tile: the onset centre would hang the name off its left edge,
       // so the label sits clamped just inside it (both parts alike).
       expect(soundX('Ka')).toBeCloseTo(PART_TILES_X + PART_BEAT_W + CLAMPED_LABEL_X, 10);
+    });
+
+    it('cuts a sound crossing the wrap at the row end, keeping ×N inside the page', async () => {
+      // 7½ beats of quarters, then a whole beat: the last sound runs to 8½.
+      const quarters = Array.from({ length: 30 }, (_, i) => makeSound({ name: `q${i}` }));
+      mockPiece.lines = [
+        makeSystem('s1', [[...quarters, makeSound({ name: 'Long', duration: 4 })], []]),
+        { id: 'r', type: 'block-repeat', lineIds: ['s1'], count: 2 },
+      ];
+      await exportPdf();
+      expect(textCalls().find((c) => c.text === '×2').x).toBeCloseTo(
+        PART_TILES_X + 8 * PART_BEAT_W + 2,
+        10
+      );
     });
 
     it('wraps every lane at the same beat boundary', async () => {
@@ -480,6 +612,59 @@ describe('exportPdf — ensemble', () => {
         expect(ys[2] + DOT_ZONE).toBeLessThanOrEqual(297 - 14);
       }
     });
+
+    describe('a system taller than a page', () => {
+      const N = 20; // 20 × ROW_H = 320 mm, more than a page holds
+      beforeEach(() => {
+        mockPiece.sets = [{ id: 'set1', name: 'All' }];
+        mockPiece.parts = Array.from({ length: N }, (_, i) => part(`p${i}`, { setId: 'set1' }));
+        mockPiece.partById = (id) => mockPiece.parts.find((p) => p.id === id) ?? null;
+        mockPiece.lines = [
+          makeSystem(
+            's1',
+            Array.from({ length: N }, (_, i) => [makeSound({ name: `t${i}` })])
+          ),
+          makeSystem(
+            's2',
+            Array.from({ length: N }, (_, i) => [makeSound({ name: `u${i}` })])
+          ),
+          { id: 'r', type: 'block-repeat', lineIds: ['s1', 's2'], count: 2 },
+        ];
+      });
+
+      it('breaks between lanes, keeping every lane on the page', async () => {
+        await exportPdf();
+        expect(mockDoc.addPage).toHaveBeenCalled();
+        for (let i = 0; i < N; i++) {
+          expect(soundY(`t${i}`) + TILE_BOTTOM).toBeLessThanOrEqual(297 - 14);
+        }
+        // The break restarts at the top margin.
+        expect(Math.min(...Array.from({ length: N }, (_, i) => soundY(`t${i}`)))).toBe(
+          14 + DOT_ZONE + 5
+        );
+      });
+
+      it('draws the set bracket once per page, never upward', async () => {
+        await exportPdf();
+        const rules = mockDoc.line.mock.calls.filter(
+          ([x1, , x2]) => x1 === BRACKET_X && x2 === BRACKET_X
+        );
+        // Two systems, each over two pages.
+        expect(rules.length).toBeGreaterThanOrEqual(4);
+        for (const [, y1, , y2] of rules) expect(y2).toBeGreaterThan(y1);
+      });
+
+      it('draws section-repeat bars per page, never upward', async () => {
+        await exportPdf();
+        const bars = mockDoc.line.mock.calls.filter(([x1, , x2]) => x1 === 188 && x2 === 188);
+        // s1 runs over pages 1–2, s2 over pages 2–3: one bar on each page.
+        expect(bars).toHaveLength(3);
+        for (const [, y1, , y2] of bars) {
+          expect(y2).toBeGreaterThan(y1);
+          expect(y2).toBeLessThanOrEqual(297 - 14);
+        }
+      });
+    });
   });
 });
 
@@ -547,6 +732,19 @@ describe('setRuns', () => {
       { setId: 'b', from: 1, to: 1 },
       { setId: 'a', from: 2, to: 2 },
     ]);
+  });
+});
+
+describe('pageSegments', () => {
+  it('groups consecutive rows that share a page', () => {
+    expect(pageSegments(0, 4, [1, 1, 2, 2, 2])).toEqual([
+      { from: 0, to: 1 },
+      { from: 2, to: 4 },
+    ]);
+  });
+
+  it('keeps one run on one page whole', () => {
+    expect(pageSegments(1, 2, [1, 1, 1])).toEqual([{ from: 1, to: 2 }]);
   });
 });
 
