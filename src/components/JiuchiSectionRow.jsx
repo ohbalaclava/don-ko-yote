@@ -10,7 +10,7 @@ import { jiuchiSectionSlice } from '../data/sequence.js';
  * A jiuchi-section marker row. Begins a base-rhythm region: the sound lines below
  * it (up to the next heading/divider) define one loop, authored with this row's
  * taiko, and play as the looping underlay during playback. Renders a compact
- * taiko picker constrained to the score's straight/swing feel.
+ * taiko dropdown constrained to the score's straight/swing feel.
  */
 export function JiuchiSectionRow() {
   return {
@@ -71,34 +71,39 @@ export function JiuchiSectionRow() {
             },
             'Jiuchi'
           ),
+          // A native select rather than a button per drum: the button list wrapped
+          // to several lines on a phone, and the OS picker costs one line.
           m(
-            'div',
-            { class: 'flex-1 flex flex-wrap items-center gap-1 min-w-0' },
-            groups.map((group) =>
-              group.taikos.map((t) =>
+            'select',
+            {
+              class: `min-w-0 bg-white dark:bg-gray-800 dark:text-white rounded px-1.5 py-1 text-xs font-medium border border-green-300 dark:border-green-700 ${
+                piece.lineSelectMode ? 'opacity-50 pointer-events-none' : ''
+              }`,
+              value: section.taiko,
+              disabled: piece.lineSelectMode,
+              title: 'Taiko this jiuchi is played on',
+              onclick: (e) => e.stopPropagation(),
+              onchange: (e) => piece.setJiuchiSectionTaiko(section.id, e.target.value),
+            },
+            [
+              // A section stranded on the other family's drum is filtered out of
+              // `groups`; list it anyway so the select shows what it plays.
+              groups.some((g) => g.taikos.some((t) => t.name === section.taiko))
+                ? null
+                : m('option', { value: section.taiko }, taikoLabel(section.taiko)),
+              ...groups.map((group) =>
                 m(
-                  'button',
-                  {
-                    key: t.name,
-                    class: `rounded border px-1.5 py-0.5 text-xs font-medium ${
-                      section.taiko === t.name
-                        ? 'bg-green-600 text-white border-green-600'
-                        : 'border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
-                    } ${piece.lineSelectMode ? 'opacity-50 pointer-events-none' : ''}`,
-                    onclick: (e) => {
-                      e.stopPropagation();
-                      piece.setJiuchiSectionTaiko(section.id, t.name);
-                    },
-                  },
-                  taikoLabel(t.name)
+                  'optgroup',
+                  { label: group.heading },
+                  group.taikos.map((t) => m('option', { value: t.name }, taikoLabel(t.name)))
                 )
-              )
-            )
+              ),
+            ]
           ),
           m(
             'button',
             {
-              class: `shrink-0 text-base leading-none ${player.isScope('jiuchi', section.id) ? 'text-green-600 dark:text-green-400' : 'text-green-500 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300'}`,
+              class: `shrink-0 ml-auto text-base leading-none ${player.isScope('jiuchi', section.id) ? 'text-green-600 dark:text-green-400' : 'text-green-500 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300'}`,
               onclick: (e) => {
                 e.stopPropagation();
                 player.toggleScope(piece, jiuchiSectionSlice(piece.lines, section.id), {
