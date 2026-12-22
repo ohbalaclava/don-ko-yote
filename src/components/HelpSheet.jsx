@@ -1,19 +1,46 @@
 import m from 'mithril';
 import { VERSION } from '../version.js';
 
+/**
+ * A collapsible help section, collapsed by default. Open state is per
+ * instance, so every section folds again the next time the sheet opens.
+ */
 function Section() {
+  let open = false;
   return {
     view({ attrs: { title }, children }) {
-      return m('div', { class: 'py-4 border-b border-gray-200 dark:border-gray-700' }, [
+      return m('div', { class: 'border-b border-gray-200 dark:border-gray-700' }, [
         m(
-          'h3',
+          'button',
           {
-            class:
-              'text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2',
+            type: 'button',
+            class: 'w-full flex items-center gap-2 py-4 text-left',
+            'aria-expanded': String(open),
+            onclick: () => {
+              open = !open;
+            },
           },
-          title
+          [
+            m(
+              'span',
+              {
+                class: `text-gray-400 dark:text-gray-500 text-sm transition-transform ${
+                  open ? '' : '-rotate-90'
+                }`,
+              },
+              '▾'
+            ),
+            m(
+              'h3',
+              {
+                class:
+                  'text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400',
+              },
+              title
+            ),
+          ]
         ),
-        m('div', { class: 'flex flex-col gap-1.5' }, children),
+        open && m('div', { class: 'flex flex-col gap-1.5 pb-4' }, children),
       ]);
     },
   };
