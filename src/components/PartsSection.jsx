@@ -132,25 +132,32 @@ export function partRow(part, idx) {
       ),
     ]),
 
-    m('div', { class: 'flex flex-wrap items-center gap-1 mt-2 pl-6' }, [
-      ...taikoGroups.flatMap((group) =>
-        group.taikos.map((t) =>
-          m(
-            'button',
-            {
-              // Deliberately unkeyed: the hint below shares this fragment, and
-              // Mithril forbids mixing keyed and unkeyed siblings. The list is
-              // positional and never reordered, so keys bought nothing.
-              class: `rounded border px-1.5 py-0.5 text-xs font-medium ${
-                part.taiko === t.name
-                  ? 'bg-indigo-600 text-white border-indigo-600'
-                  : 'border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
-              }`,
-              onclick: () => piece.setPartTaiko(part.id, t.name),
-            },
-            taikoLabel(t.name)
-          )
-        )
+    m('div', { class: 'flex flex-wrap items-center gap-2 mt-2 pl-6' }, [
+      // A compact native select rather than a button per drum, which wrapped to
+      // several lines on a phone (the jiuchi-section row does the same).
+      m(
+        'select',
+        {
+          class:
+            'shrink-0 bg-gray-100 dark:bg-gray-800 dark:text-white rounded px-1.5 py-1 text-xs font-medium border border-gray-300 dark:border-gray-600',
+          value: part.taiko,
+          onchange: (e) => piece.setPartTaiko(part.id, e.target.value),
+          title: 'Taiko this part is played on',
+        },
+        [
+          // A part stranded on the other family's drum is filtered out of
+          // `taikoGroups`; list it anyway so the select shows what it plays.
+          taikoGroups.some((g) => g.taikos.some((t) => t.name === part.taiko))
+            ? null
+            : m('option', { value: part.taiko }, taikoLabel(part.taiko)),
+          ...taikoGroups.map((group) =>
+            m(
+              'optgroup',
+              { label: group.heading },
+              group.taikos.map((t) => m('option', { value: t.name }, taikoLabel(t.name)))
+            )
+          ),
+        ]
       ),
       // Without this the other family's drums have simply vanished, which reads
       // as a bug rather than as a consequence of what the part already plays.
