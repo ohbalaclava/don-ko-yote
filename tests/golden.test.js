@@ -32,6 +32,7 @@ const mockDoc = vi.hoisted(() => {
     setPage: rec('setPage'),
     addImage: rec('addImage'),
     getTextWidth: () => 5,
+    splitTextToSize: (text) => [text],
     output: () => new Blob(['pdf'], { type: 'application/pdf' }),
     save: rec('save'),
   };

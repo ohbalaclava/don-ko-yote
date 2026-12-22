@@ -99,6 +99,10 @@ Uses jsPDF to generate an A4 portrait PDF. Iterates `piece.lines`, drawing each 
 
 **Ensemble layout** — gated on `piece.parts.length > 1`, so a solo score keeps today's geometry (`TILES_X` 24 / `TILES_W` 162 / `BEAT_W` 20.25) byte for byte. An ensemble widens the left zone to `PART_LABEL_W` 24 mm for part names and the set bracket, leaving `PART_BEAT_W` 18.5 mm per beat, and `drawEnsembleSystem` draws one `ROW_H` sub-row per lane over a shared beat ruler. Beat dots are drawn **once per sub-row** across the chunk's full extent, not per cell, so a lane blank there keeps its ruler. `splitSystemIntoChunks(lanes, time)` assigns each sound to chunk `floor(startDiv / (BEATS_PER_ROW * time))`, so every lane wraps at the same absolute beat; each chunk is laid out (instruction tracks included) before anything is drawn, so `ensureSpace` can keep a whole system off a page break. `setRuns(parts)` gives the consecutive runs sharing a set, drawn as one bracket at `BRACKET_X` (a rule plus a `BRACKET_ARM` arm at each end) with the player's name. Ensemble cells are always proportional (`settings.proportionalWidth` governs the solo layout only) and the header lists each part (`name — taiko`).
 
+**Page flow** — a heading or jiuchi marker reserves its next sound row's first row (`keepWithNext`), so it never sits alone at a page foot. An ensemble chunk taller than a page breaks between lanes instead of overflowing; marks placed after their row has flowed on (ordinal, ×N, bracket pieces — armless at a break) go back via `onPage`. `lineYMap` holds **one segment per page** a row reaches (`beginTrack` / `endTrack`, closed by `newPage`), so section-repeat bars never join a y on one page to one on another. A long title wraps clear of the right-hand metadata, or goes below it when the metadata leaves it under a third of the width.
+
+**User text** (`src/pdfText.js`) — Helvetica only encodes WinAnsi, so anything the user typed (title, part and set names, notes, headings, instructions, author, version) goes through `putText` / `textWidth` / `wrapText`: a string with a character outside WinAnsi (`needsRaster`) is drawn by the browser onto a canvas at print resolution and placed as a PNG on the same baseline, alignment, font and colour. Built-in symbol / taiko / jiuchi names are Latin and stay `doc.text`. Under Node (tests) `canRaster()` is false and everything falls through to `doc.text`.
+
 ### Audio playback (`src/audio/` + `src/data/sequence.js`)
 
 Plays the score through the Web Audio API. Three layers:
@@ -157,7 +161,7 @@ Tests live in `tests/` at the project root. Use Vitest (`npm test`), and `fake-i
 
 The app version lives in `src/version.js`. **Update it with every change to the app.** Format is `major.minor`: bump **minor** for normal changes (features, fixes, UI updates); bump **major** (minor back to 0) only for breaking changes — anything that makes existing saved data unreadable or incompatible (IndexedDB schema or exported JSON format).
 
-Current version: `3.60`.
+Current version: `3.62`.
 
 ## Adding a new symbol
 

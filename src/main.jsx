@@ -201,7 +201,9 @@ function App() {
     }
 
     // Single-key shortcuts only apply in the score view with no sheet open.
-    if (!scoreActive || anySheetOpen() || e.altKey) return;
+    if (!scoreActive || anySheetOpen()) return;
+    // Alt is left to the browser (Alt+← is Back) except Alt+↑/↓, the part step.
+    if (e.altKey && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
 
     if (e.key === '?') {
       e.preventDefault();
