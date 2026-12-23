@@ -31,6 +31,12 @@ describe('familiesForSounds', () => {
     expect(familiesForSounds(['SU', 'HUP'])).toHaveLength(5);
   });
 
+  it('ignores names no family knows (rests, beat numbers, silent text)', () => {
+    expect(familiesForSounds(['DON', 'ka', '—', '1', '8', ''])).toEqual(['low']);
+    expect(familiesForSounds(['TEN', 'Free text'])).toEqual(['high', 'kane']);
+    expect(familiesForSounds(['—', '3'])).toBeNull();
+  });
+
   it('is null for no names, or names no family holds together', () => {
     expect(familiesForSounds([])).toBeNull();
     expect(familiesForSounds(['Nonsense'])).toBeNull();
