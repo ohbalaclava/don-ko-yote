@@ -12,12 +12,14 @@ import { feedbackSound, feedbackClick } from '../audio/feedback.js';
 
 const SUBDIV_WIDTH_REM = 1.2; // one division = 1.2rem in the palette
 /**
- * Palette tile width, proportional to duration. A compact (quick-row) tile
- * sizes to its label instead: at a scale that fits a phone, every curated
- * sound would hit the minimum width anyway, so proportion said nothing.
+ * Palette tile width, proportional to duration. It is a minimum, so a label
+ * wider than its duration (`CHAN`, `CHI`) grows the tile instead of spilling
+ * out of it. A compact (quick-row) tile sizes to its label instead: at a scale
+ * that fits a phone, every curated sound would hit the minimum width anyway, so
+ * proportion said nothing.
  */
 function tileWidth(dur, compact) {
-  return compact ? undefined : `width:${dur * SUBDIV_WIDTH_REM}rem`;
+  return compact ? undefined : `min-width:${dur * SUBDIV_WIDTH_REM}rem`;
 }
 
 /** The ⌫ button: deletes the selected lane's last sound. */

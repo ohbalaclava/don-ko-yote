@@ -266,6 +266,47 @@ describe('sets', () => {
     expect(piece.partById(second.id).setId).toBeNull();
   });
 
+  it('refuses a set for a two-handed instrument', () => {
+    const shime = piece.parts[0];
+    const set = piece.addSet('Player 1');
+    piece.assignPartToSet(shime.id, set.id);
+    for (const taiko of ['Atarigane', 'Hyoshigi']) {
+      const part = piece.addPart({ taiko });
+      piece.assignPartToSet(part.id, set.id);
+      expect(piece.partById(part.id).setId).toBeNull();
+    }
+    expect(piece.addPart({ taiko: 'Hyoshigi', setId: set.id }).setId).toBeNull();
+  });
+
+  it('lets a Kane join a set', () => {
+    const kane = piece.addPart({ taiko: 'Kane' });
+    const set = piece.addSet('Player 1');
+    piece.assignPartToSet(piece.parts[0].id, set.id);
+    piece.assignPartToSet(kane.id, set.id);
+    expect(piece.partById(kane.id).setId).toBe(set.id);
+  });
+
+  it('takes a set member moved onto a two-handed instrument out of its set', () => {
+    const second = piece.addPart({ taiko: 'Kane' });
+    const set = piece.addSet('Player 1');
+    piece.assignPartToSet(piece.parts[0].id, set.id);
+    piece.assignPartToSet(second.id, set.id);
+    // The Shime plays beat 1, the Kane beat 2: the Kane's lane is blank before it.
+    const shimeLane = laneFor(piece.lines[0], piece.parts[0].id);
+    const kaneLane = laneFor(piece.lines[0], second.id);
+    piece.addSound(shimeLane.id, sym('TEN', 'R', 4));
+    piece.addSound(kaneLane.id, sym('TEN', 'R', 4));
+    expect(laneFor(piece.lines[0], second.id).sounds[0].gap).toBe(4);
+
+    piece.setPartTaiko(second.id, 'Atarigane');
+    expect(piece.partById(second.id).setId).toBeNull();
+    expect(piece.parts[0].setId).toBe(set.id);
+    // Its blank became a real rest, so the strike still sounds on beat 2.
+    const sounds = laneFor(piece.lines[0], second.id).sounds;
+    expect(sounds.some((s) => s.gap)).toBe(false);
+    expect(laneDur(laneFor(piece.lines[0], second.id))).toBe(8);
+  });
+
   it('renames a set', () => {
     const second = piece.addPart({ taiko: 'Nagado' });
     const set = piece.addSet('Player 2');

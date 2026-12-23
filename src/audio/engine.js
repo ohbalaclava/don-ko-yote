@@ -108,13 +108,16 @@ function getNoiseBuffer(c) {
 
 // Base timbre per taiko (stored name, so each tuning has its own): body frequency
 // (Hz), amplitude decay (s), and
-// whether the drum rings metallically (the atarigane / Kane hand-gong).
+// whether the instrument rings metallically (the Kane and Atarigane gongs). These
+// are the synth fallback, used until (or unless) a taiko's samples decode.
 const TAIKO_VOICE = {
   Shime: { freq: 320, decay: 0.16 },
   'Shime Low': { freq: 260, decay: 0.2 },
   'Katsugi High': { freq: 290, decay: 0.18 },
   Katsugi: { freq: 240, decay: 0.22 },
   Kane: { freq: 720, decay: 0.5, metal: true },
+  Atarigane: { freq: 1100, decay: 0.3, metal: true },
+  Hyoshigi: { freq: 1800, decay: 0.06 },
   'Nagado High': { freq: 165, decay: 0.38 },
   Nagado: { freq: 130, decay: 0.45 },
   'Okedo High': { freq: 200, decay: 0.3 },

@@ -1,7 +1,13 @@
 import m from 'mithril';
 import { history } from './history.js';
 import { anim } from '../anim.js';
-import { getSymbolSet, resolveSounds, symbolSetForTaiko, SYMBOL_SETS } from './symbolSets.js';
+import {
+  getSymbolSet,
+  isTwoHanded,
+  resolveSounds,
+  symbolSetForTaiko,
+  SYMBOL_SETS,
+} from './symbolSets.js';
 import {
   alignDiv,
   setBlankSpans,
@@ -893,10 +899,9 @@ export const piece = {
   },
 
   /**
-   * Every sound name authored in a part's lanes, group tiles expanded. The two
-   * drum families share no syllables (ten/ken vs don/kon), so this is what
-   * `familyForSounds` reads to decide whether a part's drum may still move
-   * between families. Jiuchi definition lanes (`partId == null`) are a section's
+   * Every sound name authored in a part's lanes, group tiles expanded: what
+   * `familiesForSounds` reads to decide which notation families' drums can still
+   * play the part. Jiuchi definition lanes (`partId == null`) are a section's
    * music, not a part's, so they are excluded.
    * @param {string} partId
    * @returns {string[]}
@@ -2103,6 +2108,8 @@ export const piece = {
   _normaliseParts() {
     if (!piece.parts.length) piece.parts = [makePart({ taiko: piece.taiko })];
     piece.taiko = piece.parts[0].taiko;
+    // A two-handed instrument never shares a set, whatever path brought one in.
+    for (const p of piece.parts) if (p.setId && isTwoHanded(p.taiko)) p.setId = null;
     const used = new Set(piece.parts.map((p) => p.setId).filter(Boolean));
     piece.sets = piece.sets.filter((s) => used.has(s.id));
     for (const p of piece.parts) {
@@ -2181,7 +2188,9 @@ export const piece = {
 
   /**
    * Changes a part's drum. Part 0 mirrors to `piece.taiko`, which also moves the
-   * score's symbol set.
+   * score's symbol set. A two-handed instrument cannot share a taiko set, so a
+   * set member moved onto one leaves its set in the same step (gaps materialised,
+   * as {@link assignPartToSet} does).
    * @param {string} partId
    * @param {string} taiko
    */
@@ -2189,6 +2198,12 @@ export const piece = {
     const part = piece.partById(partId);
     if (!part) return;
     part.taiko = taiko;
+    if (part.setId && isTwoHanded(taiko)) {
+      part.setId = null;
+      materialiseGaps(partId);
+      groupSetsContiguous();
+      piece._normaliseSystems();
+    }
     piece._normaliseParts();
     piece._commit();
   },
@@ -2226,13 +2241,15 @@ export const piece = {
    * Puts a part in a taiko set (one player, several drums) or takes it out.
    * Sets left with no members are pruned, and the parts are regrouped so the set's
    * members stay adjacent. A part leaving a set has its blank space materialised as
-   * real rests, since sparse lanes are a set-lane behaviour.
+   * real rests, since sparse lanes are a set-lane behaviour. A two-handed
+   * instrument (Atarigane, Hyōshigi) can never join one: a no-op.
    * @param {string} partId
    * @param {string|null} setId
    */
   assignPartToSet(partId, setId) {
     const part = piece.partById(partId);
     if (!part) return;
+    if (setId && isTwoHanded(part.taiko)) return;
     const left = part.setId && !setId;
     part.setId = setId ?? null;
     if (left) materialiseGaps(partId);

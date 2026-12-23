@@ -878,7 +878,7 @@ export async function exportPdf() {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(7);
       doc.setTextColor(80, 130, 80);
-      doc.text(`JIUCHI · ${taikoLabel(item.taiko)}`, MARGIN, y + 3);
+      putText(doc, `JIUCHI · ${taikoLabel(item.taiko)}`, MARGIN, y + 3);
       doc.setTextColor(0);
       y += 5 + LINE_GAP;
       continue;

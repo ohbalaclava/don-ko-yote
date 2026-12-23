@@ -1,6 +1,6 @@
 import m from 'mithril';
 import { piece } from '../data/piece.js';
-import { familyForSounds, taikoGroupsForTime, taikoLabel } from '../data/symbolSets.js';
+import { isTwoHanded, taikoGroupsForSounds, taikoLabel } from '../data/symbolSets.js';
 import { player } from '../audio/player.js';
 import { showToast } from './Toast.jsx';
 
@@ -36,6 +36,21 @@ function chooseSet(part, value) {
 }
 
 /**
+ * Changes a part's drum. A set member moved onto a two-handed instrument leaves
+ * its set (`piece.setPartTaiko` does that), which is announced: the bracket and
+ * the player's name vanish otherwise without explanation.
+ * @param {object} part
+ * @param {string} taiko - Stored taiko name.
+ */
+function chooseTaiko(part, taiko) {
+  const set = part.setId && piece.sets.find((s) => s.id === part.setId);
+  piece.setPartTaiko(part.id, taiko);
+  if (set && !piece.partById(part.id)?.setId) {
+    showToast(`${taikoLabel(taiko)} needs both hands — left ${set.name || 'its set'}`);
+  }
+}
+
+/**
  * Removes a part, reversible from a toast rather than guarded by a blocking
  * confirm (the pattern already used for clearing a score and deleting a saved
  * one). The button sits a thumb's width from the name field, so a mis-tap while
@@ -58,16 +73,15 @@ function removePart(part) {
  */
 export function partRow(part, idx) {
   const last = idx === piece.parts.length - 1;
-  // Once the part has sounds its syllables are family-specific (ten/ken for high
-  // drums vs don/kon for low) with no mapping between families, so only that
-  // family's taikos stay offered — the same rule a jiuchi section follows. The
-  // family comes from the authored names, not the current taiko, so a part
-  // stranded on the wrong family still offers the way back; an empty part (or one
-  // holding only rests and kakegoe) picks freely.
-  const family = familyForSounds(piece.partSoundNames(part.id));
-  const taikoGroups = taikoGroupsForTime(piece.time).filter(
-    (g) => !family || g.label.toLowerCase() === family
+  // Once the part has sounds, only drums whose vocabulary holds them all stay
+  // offered (there is no mapping between ten/ken and don/kon) — the same rule a
+  // jiuchi section follows. An empty part, or one holding only rests and kakegoe,
+  // picks freely.
+  const { groups: taikoGroups, narrowed } = taikoGroupsForSounds(
+    piece.time,
+    piece.partSoundNames(part.id)
   );
+  const twoHanded = isTwoHanded(part.taiko);
   return m('div', { key: part.id, class: 'py-3 border-b border-gray-200 dark:border-gray-700' }, [
     m('div', { class: 'flex items-center gap-2' }, [
       m('span', { class: 'w-4 text-xs text-gray-400 dark:text-gray-500 tabular-nums' }, idx + 1),
@@ -141,11 +155,11 @@ export function partRow(part, idx) {
           class:
             'shrink-0 bg-gray-100 dark:bg-gray-800 dark:text-white rounded px-1.5 py-1 text-xs font-medium border border-gray-300 dark:border-gray-600',
           value: part.taiko,
-          onchange: (e) => piece.setPartTaiko(part.id, e.target.value),
+          onchange: (e) => chooseTaiko(part, e.target.value),
           title: 'Taiko this part is played on',
         },
         [
-          // A part stranded on the other family's drum is filtered out of
+          // A part stranded on another family's drum is filtered out of
           // `taikoGroups`; list it anyway so the select shows what it plays.
           taikoGroups.some((g) => g.taikos.some((t) => t.name === part.taiko))
             ? null
@@ -159,13 +173,13 @@ export function partRow(part, idx) {
           ),
         ]
       ),
-      // Without this the other family's drums have simply vanished, which reads
-      // as a bug rather than as a consequence of what the part already plays.
-      family
+      // Without this the other drums have simply vanished, which reads as a bug
+      // rather than as a consequence of what the part already plays.
+      narrowed
         ? m(
             'span',
             { class: 'text-[10px] text-gray-400 dark:text-gray-500' },
-            `${family === 'high' ? 'High' : 'Low'} drums only — this part's sounds`
+            "Only drums that play this part's sounds"
           )
         : null,
     ]),
@@ -178,7 +192,11 @@ export function partRow(part, idx) {
             'shrink-0 bg-gray-100 dark:bg-gray-800 dark:text-white rounded px-1.5 py-1 text-xs border border-gray-300 dark:border-gray-600',
           value: part.setId ?? '',
           onchange: (e) => chooseSet(part, e.target.value),
-          title: 'Taiko set: the drums one person plays',
+          // A two-handed instrument has no hand free for another drum.
+          disabled: twoHanded,
+          title: twoHanded
+            ? `${taikoLabel(part.taiko)} needs both hands, so it can't share a set`
+            : 'Taiko set: the drums one person plays',
         },
         [
           m('option', { value: '' }, 'No set'),

@@ -2,7 +2,7 @@ import m from 'mithril';
 import { piece, lanesOf } from '../data/piece.js';
 import { anim } from '../anim.js';
 import { repeatDecoration } from './repeatDecoration.js';
-import { familyForSounds, taikoGroupsForTime, taikoLabel } from '../data/symbolSets.js';
+import { taikoGroupsForSounds, taikoLabel } from '../data/symbolSets.js';
 import { player } from '../audio/player.js';
 import { jiuchiSectionSlice } from '../data/sequence.js';
 
@@ -27,20 +27,16 @@ export function JiuchiSectionRow() {
         ? 'border-l-4 border-l-teal-400 bg-teal-50 dark:bg-teal-900/20'
         : 'border-l-4 border-l-green-400 bg-green-50 dark:bg-green-900/20';
       const decoration = inRepeat ? repeatDecoration(repeatDepth) : null;
-      // Once the section has sounds, its syllables are family-specific (ten/ken
-      // for high drums vs don/kon for low) with no mapping between families, so
-      // only that family's taikos remain offered. The family comes from the
-      // authored sound names — not the current taiko, so a section stranded on
-      // the wrong family (older scores) still offers the way back. An empty or
-      // indecisive section picks freely.
+      // Once the section has sounds, only drums whose vocabulary holds them all
+      // remain offered (there is no mapping between ten/ken and don/kon). The
+      // narrowing comes from the authored names — not the current taiko, so a
+      // section stranded on the wrong family (older scores) still offers the way
+      // back. An empty section, or one of rests and kakegoe, picks freely.
       const names = jiuchiSectionSlice(piece.lines, section.id)
         .flatMap((l) => lanesOf(l).flatMap((lane) => lane.sounds))
         .flatMap((s) => (s.type === 'group' ? s.sounds : [s]))
         .map((s) => s.name);
-      const family = familyForSounds(names);
-      const groups = taikoGroupsForTime(piece.time).filter(
-        (g) => !family || g.label.toLowerCase() === family
-      );
+      const { groups } = taikoGroupsForSounds(piece.time, names);
 
       return m(
         'div',
@@ -86,7 +82,7 @@ export function JiuchiSectionRow() {
               onchange: (e) => piece.setJiuchiSectionTaiko(section.id, e.target.value),
             },
             [
-              // A section stranded on the other family's drum is filtered out of
+              // A section stranded on another family's drum is filtered out of
               // `groups`; list it anyway so the select shows what it plays.
               groups.some((g) => g.taikos.some((t) => t.name === section.taiko))
                 ? null
