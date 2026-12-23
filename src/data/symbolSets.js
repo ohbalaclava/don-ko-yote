@@ -2,9 +2,42 @@ import { HIGH_STRAIGHT } from './symbols-high-straight.js';
 import { HIGH_SWING } from './symbols-high-swing.js';
 import { LOW_STRAIGHT } from './symbols-low-straight.js';
 import { LOW_SWING } from './symbols-low-swing.js';
+import {
+  ATARIGANE_STRAIGHT,
+  ATARIGANE_SWING,
+  HYOSHIGI_STRAIGHT,
+  HYOSHIGI_SWING,
+  KANE_STRAIGHT,
+  KANE_SWING,
+} from './symbols-percussion.js';
 import { hasVariant } from './variant.js';
 
-export const SYMBOL_SETS = [HIGH_STRAIGHT, HIGH_SWING, LOW_STRAIGHT, LOW_SWING];
+export const SYMBOL_SETS = [
+  HIGH_STRAIGHT,
+  HIGH_SWING,
+  LOW_STRAIGHT,
+  LOW_SWING,
+  KANE_STRAIGHT,
+  KANE_SWING,
+  ATARIGANE_STRAIGHT,
+  ATARIGANE_SWING,
+  HYOSHIGI_STRAIGHT,
+  HYOSHIGI_SWING,
+];
+
+/** A symbol set's notation family: its id's first segment ('high', 'kane', …). */
+const familyOf = (set) => set.id.split('-')[0];
+
+/**
+ * The taiko picker's groups, in display order: the two drum notation families,
+ * then the hand percussion (one family per instrument) under one heading.
+ * `label` is the group key, `heading` the display name.
+ */
+const PICKER_GROUPS = [
+  { label: 'High', heading: 'TEN / KEN', families: ['high'] },
+  { label: 'Low', heading: 'DON / KON', families: ['low'] },
+  { label: 'Percussion', heading: 'Kane & Hyōshigi', families: ['kane', 'atarigane', 'hyoshigi'] },
+];
 
 /**
  * Finds the symbol set whose taikos include `taiko` and whose jiuchis include `jiuchi`.
@@ -32,34 +65,30 @@ export function symbolSetForTaiko(taiko, time) {
 }
 
 /**
- * Returns the distinct taikos usable at the given beat division, grouped by drum
- * family for picker UI. A taiko qualifies when some symbol set with that `time`
- * lists it, so a jiuchi section's taiko choices are constrained to the score's
- * straight/swing feel. `label` is the family ('High' / 'Low', matched against
- * {@link familyForSounds}); `heading` names the family's notation for display,
- * since a family holds drums of both tunings.
+ * Returns the distinct taikos usable at the given beat division, grouped for
+ * picker UI. A taiko qualifies when some symbol set with that `time` lists it, so
+ * a jiuchi section's taiko choices are constrained to the score's straight/swing
+ * feel. A group holds taikos of one or more notation families; a picker narrows
+ * by family per taiko ({@link familyOfTaiko}, {@link familiesForSounds}), since
+ * the percussion group spans several.
  * @param {number} time - Divisions per beat.
  * @returns {Array<{ label: string, heading: string, taikos: Array<{ name: string, skins: number }> }>}
  */
 export function taikoGroupsForTime(time) {
   const sets = SYMBOL_SETS.filter((s) => s.time === time);
-  const pick = (family) => {
+  return PICKER_GROUPS.map(({ label, heading, families }) => {
     const seen = new Set();
-    const out = [];
+    const taikos = [];
     for (const s of sets) {
-      if (s.id.split('-')[0] !== family) continue;
+      if (!families.includes(familyOf(s))) continue;
       for (const t of s.taiko) {
         if (seen.has(t.name)) continue;
         seen.add(t.name);
-        out.push(t);
+        taikos.push(t);
       }
     }
-    return out;
-  };
-  return [
-    { label: 'High', heading: 'TEN / KEN', taikos: pick('high') },
-    { label: 'Low', heading: 'DON / KON', taikos: pick('low') },
-  ].filter((g) => g.taikos.length);
+    return { label, heading, taikos };
+  }).filter((g) => g.taikos.length);
 }
 
 /**
@@ -74,42 +103,71 @@ export function timeForJiuchi(jiuchi) {
   return SYMBOL_SETS.find((s) => s.jiuchis.includes(jiuchi))?.time ?? null;
 }
 
-/** Symbol names unique to one family, computed lazily: names that appear in a
- *  family's sets and not the other's. Shared names (SU, kakegoe calls) decide
- *  nothing about family. */
-let uniqueFamilyNames = null;
-function getUniqueFamilyNames() {
-  if (!uniqueFamilyNames) {
-    const names = (family) =>
-      new Set(
-        SYMBOL_SETS.filter((s) => s.id.startsWith(family)).flatMap((s) =>
-          s.symbols.map((sym) => sym.name)
-        )
-      );
-    const high = names('high');
-    const low = names('low');
-    uniqueFamilyNames = {
-      high: new Set([...high].filter((n) => !low.has(n))),
-      low: new Set([...low].filter((n) => !high.has(n))),
-    };
+/** Each family's vocabulary (every symbol name across its straight and swing
+ *  sets), computed lazily. */
+let familyNames = null;
+function getFamilyNames() {
+  if (!familyNames) {
+    familyNames = new Map();
+    for (const s of SYMBOL_SETS) {
+      const f = familyOf(s);
+      if (!familyNames.has(f)) familyNames.set(f, new Set());
+      for (const sym of s.symbols) familyNames.get(f).add(sym.name);
+    }
   }
-  return uniqueFamilyNames;
+  return familyNames;
 }
 
 /**
- * Infers the drum family of a set of authored sounds from their names: the first
- * name unique to one family's vocabulary decides ('TEN' → high, 'don' → low).
- * Names shared by both families (rests, kakegoe calls) are skipped.
+ * The notation families that can play a set of authored sounds: those whose
+ * vocabulary holds every name. Families share some syllables (TEN on Shime and
+ * Kane, KI on Nagado, Atarigane and Hyōshigi; rests and kakegoe everywhere), so
+ * this is a list, not a verdict. Null — no constraint — for no names, or when no
+ * family holds them all (a part stranded across families picks freely).
  * @param {string[]} names - Sound names, in any order.
- * @returns {string|null} 'high' | 'low', or null when nothing is decisive.
+ * @returns {string[]|null} Family ids ('high', 'low', 'kane', …), or null.
  */
-export function familyForSounds(names) {
-  const unique = getUniqueFamilyNames();
-  for (const n of names) {
-    if (unique.high.has(n)) return 'high';
-    if (unique.low.has(n)) return 'low';
+export function familiesForSounds(names) {
+  if (!names.length) return null;
+  const out = [];
+  for (const [family, vocab] of getFamilyNames()) {
+    if (names.every((n) => vocab.has(n))) out.push(family);
   }
-  return null;
+  return out.length ? out : null;
+}
+
+/**
+ * {@link taikoGroupsForTime}, narrowed to the taikos whose family can play the
+ * authored sounds ({@link familiesForSounds}); groups left empty are dropped. The
+ * family comes from the names, not the current taiko, so a part stranded on the
+ * wrong family still offers the way back.
+ * @param {number} time - Divisions per beat.
+ * @param {string[]} names - Sound names already authored.
+ * @returns {{ groups: ReturnType<typeof taikoGroupsForTime>, narrowed: boolean }}
+ *   `narrowed` is true when some taiko was filtered out, so a picker can say why.
+ */
+export function taikoGroupsForSounds(time, names) {
+  const all = taikoGroupsForTime(time);
+  const families = familiesForSounds(names);
+  if (!families) return { groups: all, narrowed: false };
+  const groups = all
+    .map((g) => ({
+      ...g,
+      taikos: g.taikos.filter((t) => families.includes(familyOfTaiko(t.name))),
+    }))
+    .filter((g) => g.taikos.length);
+  const count = (gs) => gs.reduce((n, g) => n + g.taikos.length, 0);
+  return { groups, narrowed: count(groups) < count(all) };
+}
+
+/**
+ * A taiko's notation family: the family of the first symbol set listing it.
+ * @param {string} name - Stored taiko name.
+ * @returns {string|null}
+ */
+export function familyOfTaiko(name) {
+  const set = SYMBOL_SETS.find((s) => s.taiko.some((t) => t.name === name));
+  return set ? familyOf(set) : null;
 }
 
 /**
@@ -125,14 +183,18 @@ export function primaryStrike(taiko, time) {
   return symbolSetForTaiko(taiko, time)?.symbols[0] ?? null;
 }
 
-/** Taikos grouped by notation family, for picker UI. The labels name each
- *  family's headline syllables rather than "high" / "low", since choosing the
- *  taiko is what swaps the whole symbol vocabulary and each family holds drums of
- *  both tunings. Display only — unlike the labels from `taikoGroupsForTime`,
- *  nothing matches a family against these. */
+/** Taikos grouped for picker UI: the two drum notation families, labelled by
+ *  their headline syllables rather than "high" / "low" (choosing the taiko is what
+ *  swaps the whole symbol vocabulary, and each family holds drums of both
+ *  tunings), then the hand percussion. Display only — nothing matches a family
+ *  against these labels. */
 export const TAIKO_GROUPS = [
   { label: 'TEN / KEN', taikos: HIGH_STRAIGHT.taiko },
   { label: 'DON / KON', taikos: LOW_STRAIGHT.taiko },
+  {
+    label: 'Kane & Hyōshigi',
+    taikos: [...KANE_STRAIGHT.taiko, ...ATARIGANE_STRAIGHT.taiko, ...HYOSHIGI_STRAIGHT.taiko],
+  },
 ];
 
 /**
@@ -149,11 +211,21 @@ export function taikoInfo(name) {
   return null;
 }
 
+/**
+ * True for an instrument that takes both of the player's hands (`twoHanded` on
+ * its taiko entry), which therefore cannot share a taiko set with another drum.
+ * @param {string} name - Stored taiko name.
+ * @returns {boolean}
+ */
+export function isTwoHanded(name) {
+  return !!taikoInfo(name)?.twoHanded;
+}
+
 const TUNING_LABEL = { high: 'High', low: 'Low' };
 
 /**
  * A taiko's display name: the drum with its tuning ('Nagado (High)') where it comes
- * in more than one, else the stored name. Stored names stay as they are — the bare
+ * in more than one, else its `label` ('Hyōshigi') or the stored name. Stored names stay as they are — the bare
  * name is whichever tuning existed first — so anything shown to the user goes
  * through this.
  * @param {string} name - Stored taiko name.
@@ -161,7 +233,8 @@ const TUNING_LABEL = { high: 'High', low: 'Low' };
  */
 export function taikoLabel(name) {
   const t = taikoInfo(name);
-  return t?.tuning ? `${t.drum} (${TUNING_LABEL[t.tuning]})` : (name ?? '');
+  if (t?.tuning) return `${t.drum} (${TUNING_LABEL[t.tuning]})`;
+  return t?.label ?? name ?? '';
 }
 
 /**

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { existsSync } from 'node:fs';
 import { sampleKey, sampleUrl, sampleRate } from '../src/audio/samples.js';
 import { SYMBOL_SETS } from '../src/data/symbolSets.js';
 
@@ -139,6 +140,25 @@ describe('sampleKey', () => {
     });
   });
 
+  describe('percussion', () => {
+    it('Kane and Hyōshigi have one recording for every strike', () => {
+      expect(sampleKey({ name: 'TEN', hand: 'R' }, 'Kane')).toBe('Kane');
+      expect(sampleKey({ name: 'ken', hand: 'L' }, 'Kane')).toBe('Kane');
+      expect(fileFor({ name: 'KEN', hand: 'L' }, 'Kane')).toBe('Kane-TEN.m4a');
+      expect(fileFor({ name: 'KI', hand: 'B' }, 'Hyoshigi')).toBe('Hyoshigi-KI.m4a');
+    });
+
+    it('Atarigane plays each stroke its own recording', () => {
+      expect(fileFor({ name: 'CHAN', hand: 'B' }, 'Atarigane')).toBe('Atarigane-CHAN.m4a');
+      expect(fileFor({ name: 'CHI', hand: 'B' }, 'Atarigane')).toBe('Atarigane-CHI.m4a');
+      expect(fileFor({ name: 'KI', hand: 'B' }, 'Atarigane')).toBe('Atarigane-KI.m4a');
+    });
+
+    it('rests stay silent', () => {
+      expect(sampleKey({ name: 'SU' }, 'Atarigane')).toBeNull();
+    });
+  });
+
   describe('kakegoe calls (taiko-independent)', () => {
     const cases = [
       ['HUP', 'HUP'],
@@ -241,5 +261,23 @@ describe('sampleKey', () => {
         }
       }
     });
+  });
+});
+
+describe('sample files', () => {
+  it('every recording a symbol resolves to exists in public/assets/sounds', () => {
+    const missing = [];
+    for (const set of SYMBOL_SETS) {
+      for (const { name: taiko } of set.taiko) {
+        for (const sym of set.symbols) {
+          const hands = sym.alternatives?.map((a) => a.hand) ?? [sym.hand];
+          for (const hand of hands) {
+            const file = fileFor({ name: sym.name, hand, duration: sym.duration }, taiko);
+            if (file && !existsSync(`public/assets/sounds/${file}`)) missing.push(file);
+          }
+        }
+      }
+    }
+    expect([...new Set(missing)]).toEqual([]);
   });
 });

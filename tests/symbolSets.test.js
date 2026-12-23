@@ -1,6 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import {
-  familyForSounds,
+  familiesForSounds,
+  familyOfTaiko,
+  isTwoHanded,
+  taikoGroupsForSounds,
   primaryStrike,
   symbolSetForTaiko,
   taikoGroupsForTime,
@@ -13,22 +16,94 @@ import {
   QUICK_MAX,
 } from '../src/data/symbolSets.js';
 
-describe('familyForSounds', () => {
-  it('infers high from ten-family names and low from don-family names', () => {
-    expect(familyForSounds(['TEN', 'ken'])).toBe('high');
-    expect(familyForSounds(['don', 'KON'])).toBe('low');
-    expect(familyForSounds(['te'])).toBe('high');
-    expect(familyForSounds(['KA'])).toBe('low');
+describe('familiesForSounds', () => {
+  it('lists every family whose vocabulary holds all the names', () => {
+    expect(familiesForSounds(['TEN', 'ken'])).toEqual(['high', 'kane']);
+    expect(familiesForSounds(['TEN', 'tsu'])).toEqual(['high']);
+    expect(familiesForSounds(['don', 'KON'])).toEqual(['low']);
+    expect(familiesForSounds(['KA'])).toEqual(['low']);
+    expect(familiesForSounds(['CHAN', 'KI'])).toEqual(['atarigane']);
+    expect(familiesForSounds(['KI'])).toEqual(['low', 'atarigane', 'hyoshigi']);
   });
 
-  it('skips names shared by both families until one is decisive', () => {
-    expect(familyForSounds(['SU', 'HUP', 'DON'])).toBe('low');
+  it('counts rests and kakegoe as playable everywhere', () => {
+    expect(familiesForSounds(['SU', 'HUP', 'DON'])).toEqual(['low']);
+    expect(familiesForSounds(['SU', 'HUP'])).toHaveLength(5);
   });
 
-  it('is null for empty or indecisive name lists', () => {
-    expect(familyForSounds([])).toBeNull();
-    expect(familyForSounds(['SU', 'HUP'])).toBeNull();
-    expect(familyForSounds(['Nonsense'])).toBeNull();
+  it('is null for no names, or names no family holds together', () => {
+    expect(familiesForSounds([])).toBeNull();
+    expect(familiesForSounds(['Nonsense'])).toBeNull();
+    expect(familiesForSounds(['DON', 'TEN'])).toBeNull();
+  });
+});
+
+describe('taikoGroupsForSounds', () => {
+  const names = (groups) => groups.flatMap((g) => g.taikos.map((t) => t.name));
+
+  it('offers every taiko for an empty part', () => {
+    const { groups, narrowed } = taikoGroupsForSounds(4, []);
+    expect(narrowed).toBe(false);
+    expect(names(groups)).toEqual(names(taikoGroupsForTime(4)));
+  });
+
+  it('narrows per taiko, across groups', () => {
+    const { groups, narrowed } = taikoGroupsForSounds(4, ['TEN', 'KEN']);
+    expect(narrowed).toBe(true);
+    expect(names(groups)).toContain('Shime');
+    expect(names(groups)).toContain('Kane');
+    expect(names(groups)).not.toContain('Atarigane');
+    expect(names(groups)).not.toContain('Nagado');
+  });
+});
+
+describe('percussion', () => {
+  it('each instrument is its own family, with straight and swing sets', () => {
+    for (const [taiko, family] of [
+      ['Kane', 'kane'],
+      ['Atarigane', 'atarigane'],
+      ['Hyoshigi', 'hyoshigi'],
+    ]) {
+      expect(familyOfTaiko(taiko)).toBe(family);
+      expect(symbolSetForTaiko(taiko, 4)?.id).toBe(`${family}-straight`);
+      expect(symbolSetForTaiko(taiko, 3)?.id).toBe(`${family}-swing`);
+      expect(getSymbolSet(taiko, 'Mitsu-uchi')?.id).toBe(`${family}-straight`);
+    }
+  });
+
+  it('only Atarigane and Hyōshigi are two-handed', () => {
+    expect(isTwoHanded('Atarigane')).toBe(true);
+    expect(isTwoHanded('Hyoshigi')).toBe(true);
+    expect(isTwoHanded('Kane')).toBe(false);
+    expect(isTwoHanded('Shime')).toBe(false);
+  });
+
+  it('two-handed instruments write both-hands strokes', () => {
+    for (const taiko of ['Atarigane', 'Hyoshigi']) {
+      for (const time of [3, 4]) {
+        for (const sym of symbolSetForTaiko(taiko, time).symbols) {
+          if (sym.hand) expect(sym.hand).toBe('B');
+        }
+      }
+    }
+  });
+
+  it('Kane has a stroke for each hand', () => {
+    const syms = symbolSetForTaiko('Kane', 4).symbols;
+    expect(syms.find((s) => s.name === 'TEN').hand).toBe('R');
+    expect(syms.find((s) => s.name === 'KEN').hand).toBe('L');
+  });
+
+  it('is offered in its own picker group at both times', () => {
+    for (const time of [3, 4]) {
+      const g = taikoGroupsForTime(time).find((x) => x.label === 'Percussion');
+      expect(g.taikos.map((t) => t.name)).toEqual(['Kane', 'Atarigane', 'Hyoshigi']);
+    }
+  });
+
+  it('shows Hyōshigi with its macron', () => {
+    expect(taikoLabel('Hyoshigi')).toBe('Hyōshigi');
+    expect(taikoLabel('Kane')).toBe('Kane');
   });
 });
 

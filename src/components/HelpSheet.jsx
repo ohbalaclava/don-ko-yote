@@ -156,7 +156,11 @@ export function HelpSheet() {
                 }),
                 m(Row, {
                   label: 'Changing the drum',
-                  desc: 'Once a part has sounds, only drums of the same family are offered: the high drums speak ten/ken and the low ones don/kon, so there is no sound to carry across. Clear the part to move it between families.',
+                  desc: 'Once a part has sounds, only drums that have every one of them are offered: the high drums speak ten/ken and the low ones don/kon, so there is no sound to carry across. Clear the part to move it freely.',
+                }),
+                m(Row, {
+                  label: 'Kane, Atarigane, Hyōshigi',
+                  desc: 'The hand percussion, under Kane & Hyōshigi in every drum picker. Kane is TEN (right) and KEN (left), so it can be one of a player’s drums. Atarigane (CHAN, CHI, KI) and Hyōshigi (KI) take both hands, so they can’t join a player’s set.',
                 }),
                 m(Row, {
                   label: 'Player (taiko set)',

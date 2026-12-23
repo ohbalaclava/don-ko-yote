@@ -124,15 +124,17 @@ export function SoundTile() {
                 : null
           ),
           // Silent text tiles carry free-form text, so in proportional mode the label
-          // spans the whole tile (w-full) instead of the fixed one-subdivision column
-          // used to centre a sound's syllable over its onset.
+          // spans the whole tile (w-full) instead of the one-subdivision column used
+          // to centre a sound's syllable over its onset. That column is a minimum, not
+          // a width: a syllable wider than it (CHAN) grows it rightward instead of
+          // overflowing the tile's left border.
           m(
             'div',
             {
               class: prop
                 ? `flex flex-col items-center py-0${sound.silent ? ' w-full' : ''}`
                 : 'contents',
-              style: prop && !sound.silent ? `width: ${SUBDIV_WIDTH_REM}rem` : undefined,
+              style: prop && !sound.silent ? `min-width: ${SUBDIV_WIDTH_REM}rem` : undefined,
             },
             [
               m(

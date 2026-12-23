@@ -76,6 +76,14 @@ const SAMPLE_SETS = {
     'Odaiko-R': url('Odaiko-R.m4a'),
     ...KAKEGOE_SAMPLES,
   },
+  Kane: { Kane: url('Kane-TEN.m4a'), ...KAKEGOE_SAMPLES },
+  Atarigane: {
+    'Atarigane-CHAN': url('Atarigane-CHAN.m4a'),
+    'Atarigane-CHI': url('Atarigane-CHI.m4a'),
+    'Atarigane-KI': url('Atarigane-KI.m4a'),
+    ...KAKEGOE_SAMPLES,
+  },
+  Hyoshigi: { Hyoshigi: url('Hyoshigi-KI.m4a'), ...KAKEGOE_SAMPLES },
 };
 
 /**
@@ -115,6 +123,8 @@ export function sampleRate(taiko) {
  * - High Okedo: the buzz `zu` → `Katsugi-front-zu` (it has no buzz recording of
  *   its own); every other strike → its single `Okedo` recording.
  * - Odaiko: every strike maps to the L or R recording by hand (`B`/missing → R).
+ * - Kane / Hyōshigi: one recording each, for every strike and either hand.
+ * - Atarigane: CHI and KI their own recordings, every other strike CHAN.
  * @param {{ name: string, hand?: string, skin?: string, duration?: number }} sound
  * @param {string} taiko - Stored taiko name.
  * @returns {string|null}
@@ -156,6 +166,12 @@ export function sampleKey(sound, taiko) {
     return `${family}-${sound.hand === 'L' ? 'L' : 'R'}`;
   }
   if (drum === 'Odaiko') return sound.hand === 'L' ? 'Odaiko-L' : 'Odaiko-R';
+  if (drum === 'Kane') return 'Kane';
+  if (drum === 'Hyoshigi') return 'Hyoshigi';
+  if (drum === 'Atarigane') {
+    const stroke = syllable.toUpperCase();
+    return `Atarigane-${stroke === 'CHI' || stroke === 'KI' ? stroke : 'CHAN'}`;
+  }
   return null;
 }
 
