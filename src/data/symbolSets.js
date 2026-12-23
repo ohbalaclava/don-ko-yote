@@ -122,16 +122,21 @@ function getFamilyNames() {
  * The notation families that can play a set of authored sounds: those whose
  * vocabulary holds every name. Families share some syllables (TEN on Shime and
  * Kane, KI on Nagado, Atarigane and Hyōshigi; rests and kakegoe everywhere), so
- * this is a list, not a verdict. Null — no constraint — for no names, or when no
- * family holds them all (a part stranded across families picks freely).
+ * this is a list, not a verdict. Names in no family's vocabulary are ignored:
+ * the `—` rest, numbered beat rests (`implicit`) and silent text tiles are
+ * playable on any drum, so they must not stop the narrowing. Null — no
+ * constraint — for no known names, or when no family holds them all (a part
+ * stranded across families picks freely).
  * @param {string[]} names - Sound names, in any order.
  * @returns {string[]|null} Family ids ('high', 'low', 'kane', …), or null.
  */
 export function familiesForSounds(names) {
-  if (!names.length) return null;
+  const vocabs = [...getFamilyNames()];
+  const known = names.filter((n) => vocabs.some(([, v]) => v.has(n)));
+  if (!known.length) return null;
   const out = [];
-  for (const [family, vocab] of getFamilyNames()) {
-    if (names.every((n) => vocab.has(n))) out.push(family);
+  for (const [family, vocab] of vocabs) {
+    if (known.every((n) => vocab.has(n))) out.push(family);
   }
   return out.length ? out : null;
 }
